@@ -1423,7 +1423,7 @@ const _goC = go;
 go = function (page) { _goC(page); $('.top')?.classList.toggle('posmode', S.page === 'pos'); };
 /* ================= Shop POS v4 — promotions engine, data center, barcodes, personal use,
    activity log, branding, receipt image, cashier upgrades, auto-update ================= */
-const APP_VERSION = '5.8.9';
+const APP_VERSION = '5.9.0';
 Object.assign(TH, { 'Data center': 'ศูนย์ข้อมูล', 'Barcodes': 'บาร์โค้ด', 'Branches': 'สาขา' });
 PAGES.splice(PAGES.findIndex(p => p.id === 'settings'), 0,
   { id: 'barcodes', ic: '🏷', name: 'Barcodes', roles: ['owner', 'manager', 'stock'] },
@@ -2469,7 +2469,7 @@ if (isNativeApp()) {
     return _aclick.call(this);
   };
 }
-const APP_DL = 'https://github.com/khalil203/khalil203/releases/latest/download/';
+const APP_DL = 'https://github.com/khalil203/yanisa-pos/releases/latest/download/';
 const _settings4b = VIEWS.settings;
 VIEWS.settings = pg => {
   _settings4b(pg);

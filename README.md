@@ -2,7 +2,7 @@
 
 Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) and installs like an app.
 
-**Open the app:** https://khalil203.github.io/khalil203/pos/
+**Open the app:** https://khalil203.github.io/yanisa-pos/
 
 **Login:** username + password only (no public sign-up). The owner/admin creates staff accounts in **พนักงาน (Staff)** and sets each person's permissions.
 
@@ -11,7 +11,7 @@ Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) 
 - No paid plan, no feature locks
 
 ## What's new in v4.0
-- **Apps:** Android `.apk`, Windows `.exe`, Mac `.dmg` — [download](https://github.com/khalil203/khalil203/releases/latest). Apps open the live system, so they update automatically. The web app shows a "new version" bar and updates in one tap.
+- **Apps:** Android `.apk`, Windows `.exe`, Mac `.dmg` — [download](https://github.com/khalil203/yanisa-pos/releases/latest). Apps open the live system, so they update automatically. The web app shows a "new version" bar and updates in one tap.
 - **Promotions:** per product / per category / whole bill · % off · baht off · special price · buy X get Y · bundle price · weekdays and time windows · members only · auto-applied in the cart · promotion report
 - **Data center:** Excel templates for products, categories, customers, suppliers, promotions, expenses and stock count; export current data → edit → import (update + add); full backup (JSON + Excel) and restore
 - **Barcodes:** with / without barcode, duplicates, wrong check digit, auto-generate in-store EAN-13, print labels (40×30, 50×30, A4)
@@ -85,3 +85,9 @@ Supabase free: 500 MB database, 50,000 monthly users. A free project **pauses af
 - Login is username + password only. Google sign-in and self-registration are removed; the database rejects any account not created by the shop admin.
 - Staff page: create worker accounts (username, password, role), set **personal permissions** per worker or use role defaults, reset passwords, suspend/re-enable, remove (sales history is kept). Server function `staff-admin` (service key never leaves the server).
 - Option C retail design: royal-blue palette, line icons, top bar with global product search / barcode input, branch, notification bell (low/out of stock, expiry, pending payments, offline bills, expense approvals) and cashier profile; animated category indicator; product cards with quick-add button and stock badge; cart with column header, customer card, big total, payment tiles (เงินสด / พร้อมเพย์ / บัตร); live receipt preview on wide screens (≥1600px); animated payment-success feedback.
+
+## Repo layout
+- `index.html`, `style.css`, `modules.js` (built from `src/` by `./build.sh`), `sw.js` — the web app (GitHub Pages)
+- `brand/` — logos and menu photos
+- `apps/android`, `apps/desktop` — Android / Windows / Mac app wrappers, built by `.github/workflows/apps.yml` into Releases
+- `schema.sql` — Supabase database
