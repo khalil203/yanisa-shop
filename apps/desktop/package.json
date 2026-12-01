@@ -51,13 +51,13 @@
       {
         "provider": "github",
         "owner": "khalil203",
-        "repo": "yanisa-pos",
+        "repo": "yanisa-shop",
         "releaseType": "release"
       }
     ]
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/khalil203/yanisa-pos.git"
+    "url": "https://github.com/khalil203/yanisa-shop.git"
   }
 }

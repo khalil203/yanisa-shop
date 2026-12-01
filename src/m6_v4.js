@@ -1046,7 +1046,7 @@ if (isNativeApp()) {
     return _aclick.call(this);
   };
 }
-const APP_DL = 'https://github.com/khalil203/yanisa-pos/releases/latest/download/';
+const APP_DL = 'https://github.com/khalil203/yanisa-shop/releases/latest/download/';
 const _settings4b = VIEWS.settings;
 VIEWS.settings = pg => {
   _settings4b(pg);

@@ -2,7 +2,7 @@
 
 Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) and installs like an app.
 
-**Open the app:** https://khalil203.github.io/yanisa-pos/
+**Open the app:** https://khalil203.github.io/yanisa-shop/
 
 **Login:** username + password only (no public sign-up). The owner/admin creates staff accounts in **พนักงาน (Staff)** and sets each person's permissions.
 
@@ -11,7 +11,7 @@ Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) 
 - No paid plan, no feature locks
 
 ## What's new in v4.0
-- **Apps:** Android `.apk`, Windows `.exe`, Mac `.dmg` — [download](https://github.com/khalil203/yanisa-pos/releases/latest). Apps open the live system, so they update automatically. The web app shows a "new version" bar and updates in one tap.
+- **Apps:** Android `.apk`, Windows `.exe`, Mac `.dmg` — [download](https://github.com/khalil203/yanisa-shop/releases/latest). Apps open the live system, so they update automatically. The web app shows a "new version" bar and updates in one tap.
 - **Promotions:** per product / per category / whole bill · % off · baht off · special price · buy X get Y · bundle price · weekdays and time windows · members only · auto-applied in the cart · promotion report
 - **Data center:** Excel templates for products, categories, customers, suppliers, promotions, expenses and stock count; export current data → edit → import (update + add); full backup (JSON + Excel) and restore
 - **Barcodes:** with / without barcode, duplicates, wrong check digit, auto-generate in-store EAN-13, print labels (40×30, 50×30, A4)

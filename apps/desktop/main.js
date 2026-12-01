@@ -1,6 +1,6 @@
 // Shop POS desktop wrapper: opens the live web app, so every update on GitHub Pages reaches the app automatically.
 const { app, BrowserWindow, shell, Menu, session } = require('electron');
-const APP_URL = 'https://khalil203.github.io/yanisa-pos/';
+const APP_URL = 'https://khalil203.github.io/yanisa-shop/';
 const ORIGIN = new URL(APP_URL).origin;
 
 if (!app.requestSingleInstanceLock()) app.quit();
