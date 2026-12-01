@@ -56,7 +56,7 @@ renderShell = function () { const r = _renderShell590.apply(this, arguments); se
 
 VIEWS.preorders = async pg => {
   pg.innerHTML = `<div class="po-top"><div class="seg po-f">${[['open', 'ต้องทำ'], ['today', 'วันนี้'], ['done', 'เสร็จ/ยกเลิก']].map(([k, l]) => `<button class="${PREO.filter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-    <a class="btn" href="https://yanisashop.dpdns.org/" target="_blank" rel="noopener">🌐 เปิดเว็บไซต์</a></div><div id="poList"><div class="skel"><i></i><i></i></div></div>`;
+    <a class="btn" href="https://yanisashop.dpdns.org/?site" target="_blank" rel="noopener">🌐 เปิดเว็บไซต์</a></div><div id="poList"><div class="skel"><i></i><i></i></div></div>`;
   $$('[data-f]', pg).forEach(b => b.onclick = () => { PREO.filter = b.dataset.f; $$('[data-f]', pg).forEach(x => x.classList.toggle('on', x === b)); poRender(); });
   await poLoad(); poRender();
 };

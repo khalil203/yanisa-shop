@@ -222,7 +222,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <script>
 (()=>{const h=location.hash.slice(1),site=['','menu','fruit','how','track'];let staff=false;try{staff=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch{}
- if(!site.includes(h)||(staff&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)))location.replace('pos/'+location.hash)})();
+ const app=/ShopPOSApp/.test(navigator.userAgent)||!!window.Capacitor||!!window.electron;
+ if(!/[?&]site\b/.test(location.search)&&(app||!site.includes(h)||(staff&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))))location.replace('pos/'+location.hash)})();
 const SB='https://oioulxjjeqdxsofhudnl.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pb3VseGpqZXFkeHNvZmh1ZG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NjgzNTMsImV4cCI6MjEwODM0NDM1M30.Hjq9ppYLmyRADdWFWuxc3lNtgZuAtzdzVIirJu4URaw';
 const SHOP='a59a59bc-5773-4562-bd07-c00bb643a06d';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];

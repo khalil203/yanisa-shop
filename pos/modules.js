@@ -1423,7 +1423,7 @@ const _goC = go;
 go = function (page) { _goC(page); $('.top')?.classList.toggle('posmode', S.page === 'pos'); };
 /* ================= Shop POS v4 — promotions engine, data center, barcodes, personal use,
    activity log, branding, receipt image, cashier upgrades, auto-update ================= */
-const APP_VERSION = '5.9.5';
+const APP_VERSION = '5.9.6';
 Object.assign(TH, { 'Data center': 'ศูนย์ข้อมูล', 'Barcodes': 'บาร์โค้ด', 'Branches': 'สาขา' });
 PAGES.splice(PAGES.findIndex(p => p.id === 'settings'), 0,
   { id: 'barcodes', ic: '🏷', name: 'Barcodes', roles: ['owner', 'manager', 'stock'] },
@@ -7381,7 +7381,7 @@ renderShell = function () { const r = _renderShell590.apply(this, arguments); se
 
 VIEWS.preorders = async pg => {
   pg.innerHTML = `<div class="po-top"><div class="seg po-f">${[['open', 'ต้องทำ'], ['today', 'วันนี้'], ['done', 'เสร็จ/ยกเลิก']].map(([k, l]) => `<button class="${PREO.filter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-    <a class="btn" href="https://yanisashop.dpdns.org/" target="_blank" rel="noopener">🌐 เปิดเว็บไซต์</a></div><div id="poList"><div class="skel"><i></i><i></i></div></div>`;
+    <a class="btn" href="https://yanisashop.dpdns.org/?site" target="_blank" rel="noopener">🌐 เปิดเว็บไซต์</a></div><div id="poList"><div class="skel"><i></i><i></i></div></div>`;
   $$('[data-f]', pg).forEach(b => b.onclick = () => { PREO.filter = b.dataset.f; $$('[data-f]', pg).forEach(x => x.classList.toggle('on', x === b)); poRender(); });
   await poLoad(); poRender();
 };
