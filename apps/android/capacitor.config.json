@@ -3,11 +3,13 @@
   "appName": "Yanisa Shop",
   "webDir": "www",
   "server": {
-    "url": "https://khalil203.github.io/yanisa-shop/",
+    "url": "https://khalil203.github.io/yanisa-shop/pos/",
     "cleartext": false,
     "allowNavigation": [
       "khalil203.github.io",
-      "*.supabase.co"
+      "*.supabase.co",
+      "yanisashop.dpdns.org",
+      "*.yanisashop.dpdns.org"
     ],
     "errorPath": "offline.html"
   },

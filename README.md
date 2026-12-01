@@ -2,7 +2,7 @@
 
 Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) and installs like an app.
 
-**Open the app:** https://khalil203.github.io/yanisa-shop/
+**Website:** https://yanisashop.dpdns.org/ · **POS:** https://yanisashop.dpdns.org/pos/
 
 **Login:** username + password only (no public sign-up). The owner/admin creates staff accounts in **พนักงาน (Staff)** and sets each person's permissions.
 
@@ -87,7 +87,8 @@ Supabase free: 500 MB database, 50,000 monthly users. A free project **pauses af
 - Option C retail design: royal-blue palette, line icons, top bar with global product search / barcode input, branch, notification bell (low/out of stock, expiry, pending payments, offline bills, expense approvals) and cashier profile; animated category indicator; product cards with quick-add button and stock badge; cart with column header, customer card, big total, payment tiles (เงินสด / พร้อมเพย์ / บัตร); live receipt preview on wide screens (≥1600px); animated payment-success feedback.
 
 ## Repo layout
-- `index.html`, `style.css`, `modules.js` (built from `src/` by `./build.sh`), `sw.js` — the web app (GitHub Pages)
-- `brand/` — logos and menu photos
+- `index.html`, `assets/`, `manifest.json` — public website ญาณิศา ฟู้ดแอนด์ฟรุต (menu from the POS, pre-orders)
+- `pos/` — the POS web app (`pos/src/*.js` → `pos/modules.js` with `pos/build.sh <ver> "notes"`)
+- `brand/` — logos and menu photos, shared by the website and the POS
 - `apps/android`, `apps/desktop` — Android / Windows / Mac app wrappers, built by `.github/workflows/apps.yml` into Releases
 - `schema.sql` — Supabase database

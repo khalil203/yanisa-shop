@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yanisashop.dpdns.org/sitemap.xml
