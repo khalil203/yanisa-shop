@@ -1,6 +1,6 @@
 /* Shop POS — free, open POS + stock web app.  Data: Supabase.  Hosting: GitHub Pages. */
 'use strict';
-const VERSION = '5.9.0';
+const VERSION = '5.9.1';
 const sb = supabase.createClient(window.POS_CONFIG.url, window.POS_CONFIG.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 
 /* ================= i18n ================= */
@@ -1522,7 +1522,7 @@ VIEWS.settings = pg => {
           <br><button class="btn" id="nb">+ ${t('New branch')}</button></div>
         <div class="card"><h3 style="margin-top:0">👤 ${t('Account')}</h3><p>${esc(S.user.email)} · ${ROLE_NAME(S.role)}</p>
           <div class="row">${can('owner', 'manager') ? `<button class="btn" id="bk">💾 ${t('Backup data')}</button>` : ''}<button class="btn install" data-install>📲 ${t('Install app')}</button>${S.user.app_metadata?.provider === 'email' ? `<button class="btn" id="cpw">🔑 ${LANG === 'th' ? 'เปลี่ยนรหัสผ่าน' : 'Change password'}</button>` : ''}<button class="btn bad" id="lo">${t('Logout')}</button></div>
-          <p class="muted" style="font-size:12px">${t('Version')} ${VERSION} · <a href="https://github.com/khalil203/yanisa-pos" target="_blank">GitHub</a></p></div>
+          <p class="muted" style="font-size:12px">${t('Version')} ${VERSION}</p></div>
       </div>
     </div>`;
   const fields = [

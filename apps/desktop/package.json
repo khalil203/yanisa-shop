@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "description": "Yanisa Shop desktop app (Windows / macOS) — opens the live POS so it is always up to date",
   "main": "main.js",
-  "author": "khalil203",
+  "author": "Yanisa Shop",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
