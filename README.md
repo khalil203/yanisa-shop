@@ -1,5 +1,7 @@
 # Yanisa Shop — ระบบขายหน้าร้าน + สต็อก
 
+> © 2026 Yanisa Shop · ญาณิศา ฟู้ดแอนด์ฟรุต — **All rights reserved. Proprietary — not open source.** No copying, forking or reuse. See [LICENSE](LICENSE).
+
 Free point-of-sale + inventory web app. Runs in any browser (PC, tablet, phone) and installs like an app.
 
 **Website:** https://yanisashop.dpdns.org/ · **POS:** https://yanisashop.dpdns.org/pos/
@@ -87,8 +89,8 @@ Supabase free: 500 MB database, 50,000 monthly users. A free project **pauses af
 - Option C retail design: royal-blue palette, line icons, top bar with global product search / barcode input, branch, notification bell (low/out of stock, expiry, pending payments, offline bills, expense approvals) and cashier profile; animated category indicator; product cards with quick-add button and stock badge; cart with column header, customer card, big total, payment tiles (เงินสด / พร้อมเพย์ / บัตร); live receipt preview on wide screens (≥1600px); animated payment-success feedback.
 
 ## Repo layout
-- `index.html`, `assets/`, `manifest.json` — public website ญาณิศา ฟู้ดแอนด์ฟรุต (menu from the POS, pre-orders)
-- `pos/` — the POS web app (`pos/src/*.js` → `pos/modules.js` with `pos/build.sh <ver> "notes"`)
+- `site/index.html` (edit) → protected `index.html` (built by `pos/build.sh`), `assets/`, `manifest.json` — public website ญาณิศา ฟู้ดแอนด์ฟรุต (menu from the POS, pre-orders)
+- `pos/` — the POS web app. Edit `pos/source/app.js`, `pos/source/style.css`, `pos/src/*.js`; run `npm i` once, then `pos/build.sh <ver> "notes"` → protected `pos/app.js`, `pos/modules.js`, `pos/style.css`
 - `brand/` — logos and menu photos, shared by the website and the POS
 - `apps/android`, `apps/desktop` — Android / Windows / Mac app wrappers, built by `.github/workflows/apps.yml` into Releases
 - `schema.sql` — Supabase database

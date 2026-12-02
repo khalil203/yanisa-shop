@@ -1,0 +1,3 @@
+{ "name": "yanisa-shop", "private": true, "license": "UNLICENSED",
+  "description": "Yanisa Shop POS + website — proprietary, all rights reserved",
+  "devDependencies": { "javascript-obfuscator": "^4.1.1", "csso": "^5.0.5", "html-minifier-terser": "^7.2.0" } }
