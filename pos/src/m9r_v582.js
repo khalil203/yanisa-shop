@@ -14,8 +14,8 @@
 })();
 
 const optGroups = p => Array.isArray(p?.options) ? p.options.filter(g => g && Array.isArray(g.choices) && g.choices.length) : [];
-const hasOnline = () => S.products.some(p => num(p.online_price) > 0) || (S.shop?.checkout_methods || []).includes('lineman');
-const isFoodShop = () => ['food', 'restaurant'].includes(S.shop?.business_type) || hasOnline() || S.products.some(p => optGroups(p).length);
+const hasOnline = () => (typeof isResto !== 'function' || isResto()) && S.products.some(p => num(p.online_price) > 0) || ((typeof isResto !== 'function' || isResto()) && (S.shop?.checkout_methods || []).includes('lineman'));
+const isFoodShop = () => ['food', 'restaurant'].includes(S.shop?.business_type);
 S.channel = 'store';
 const isLM = () => S.channel === 'lineman' && hasOnline();
 /* base price of a menu item for the current channel */
@@ -201,6 +201,7 @@ function startMenuSync() {
 /* ---------- product form: LINE MAN price, options (ticks + extra price + หมด), sold out ---------- */
 const _productForm582 = productForm;
 productForm = function (p = {}, after) {
+  if (typeof isResto === 'function' && !isResto()) return _productForm582(p, after);   /* retail shops: no LINE MAN price / menu options */
   const before = new Set(S.products.map(x => x.id));
   const cur = p?.id ? S.products.find(x => x.id === p.id) || p : p;
   const st = { online: num(cur?.online_price) || '', sold: !!cur?.sold_out, groups: JSON.parse(JSON.stringify(optGroups(cur))), touched: false };

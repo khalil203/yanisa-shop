@@ -232,7 +232,7 @@ VIEWS.settings = pg => {
   const sh = S.shop, edit = canDo('manage_settings'), host = $('#stf')?.parentElement || pg;
   const cm = new Set(shopMethods());
   host.insertAdjacentHTML('beforeend', `<div class="grid2" style="margin-top:16px"><div class="card"><h3 style="margin-top:0">💳 ช่องทางชำระเงินที่หน้าขาย</h3>
-      <div class="pills" id="cmx">${PAY_CHOICES.map(k => `<button type="button" data-k="${k}" class="${cm.has(k) ? 'on' : ''}" ${edit ? '' : 'disabled'}>${payIcon(k)} ${payName(k)}</button>`).join('')}</div>
+      <div class="pills" id="cmx">${PAY_CHOICES.filter(k => k !== 'lineman' || (typeof isResto === 'function' && isResto())).map(k => `<button type="button" data-k="${k}" class="${cm.has(k) ? 'on' : ''}" ${edit ? '' : 'disabled'}>${payIcon(k)} ${payName(k)}</button>`).join('')}</div>
       <label class="row" style="margin-top:10px"><input type="checkbox" id="rpc" ${sh.require_pay_confirm !== false ? 'checked' : ''} ${edit ? '' : 'disabled'}> บังคับติ๊ก “ตรวจสอบแล้ว ได้รับเงินจริง” ก่อนบันทึก (สแกน/โอน/บัตร)</label>
       <div class="fg" style="margin-top:8px"><label class="f">QR พร้อมเพย์หมดเวลา (นาที)</label><input class="in" id="qrt" type="number" min="1" max="60" value="${num(sh.qr_timeout_min) || 5}" ${edit ? '' : 'disabled'}></div>
       <p class="muted" style="font-size:12px">โอนเงิน / บัตร เป็นการบันทึกยอด — ลูกค้าจ่ายผ่านแอปธนาคารหรือเครื่องรูดบัตรของธนาคาร ระบบไม่ตัดเงินเอง และไม่ยืนยันยอดอัตโนมัติ</p>

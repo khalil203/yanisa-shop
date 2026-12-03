@@ -10,7 +10,7 @@ function changePayment(sale, after) {
   let pick = sale.payment_method;
   const m = modal('💳 แก้ช่องทางชำระเงิน', `<div class="cp-bill"><b>บิล ${esc(sale.bill_no)}</b><span>${dt(sale.created_at)} · ${esc(sale.cashier_name || '')}</span><b class="cp-tot">${baht(sale.total)}</b></div>
     <p class="muted" style="margin:10px 0 6px">ตอนนี้บันทึกเป็น <b>${payIcon(sale.payment_method)} ${payName(sale.payment_method)}</b> — เลือกช่องทางที่ถูกต้อง</p>
-    <div class="cp-grid">${PAY_EDIT.map(k => `<button type="button" data-pm="${k}" class="${k === pick ? 'on cur' : ''}">${payIcon(k)}<span>${payName(k)}</span>${k === sale.payment_method ? '<small>เดิม</small>' : ''}</button>`).join('')}</div>
+    <div class="cp-grid">${PAY_EDIT.filter(k => k !== 'lineman' || (typeof isResto === 'function' && isResto())).map(k => `<button type="button" data-pm="${k}" class="${k === pick ? 'on cur' : ''}">${payIcon(k)}<span>${payName(k)}</span>${k === sale.payment_method ? '<small>เดิม</small>' : ''}</button>`).join('')}</div>
     <div class="fg" style="margin-top:12px"><label class="f">เหตุผล <b style="color:var(--bad)">* บังคับ</b></label>
       <button type="button" class="cp-dd" id="cpdd"><span id="cpdl">— แตะเพื่อเลือกเหตุผล —</span><i>▾</i></button>
       <div class="cp-menu hidden" id="cpmenu">${CP_REASONS.map(([k, t]) => `<button type="button" data-rs="${k}">${payIcon(CP_REASONS.find(r => r[0] === k)[2])} ${t}</button>`).join('')}<button type="button" data-rs="_own">✏️ พิมพ์เหตุผลเอง</button></div>
