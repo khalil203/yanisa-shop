@@ -104,11 +104,11 @@ function menuSyncDialog() {
 
 /* every device picks up menu changes (prices, new dishes, photos, sold out) without reloading */
 startMenuSync = function () {
-  clearInterval(MENU_SYNC); if (!isFoodShop()) return;
+  clearInterval(MENU_SYNC); if (!S.shop) return;   /* all shops: new items, prices, photos, stock reach every device */
   const tick = async () => {
     if (!$('#pgrid') || document.hidden || !navigator.onLine) return;
     try {
-      const rows = await q(sb.from('products').select('id,name,price,online_price,promo_price,image_url,active,sold_out,options,category_id').eq('shop_id', S.shop.id));
+      const rows = await q(sb.from('products').select('id,name,price,online_price,promo_price,wholesale_price,cost,stock,unit,barcode,image_url,active,sold_out,options,category_id,track_stock,favorite,tile_color').eq('shop_id', S.shop.id));
       const ids = new Set(S.products.map(p => p.id));
       if (rows.some(r => !ids.has(r.id)) || rows.length !== S.products.length) { await freshCatalog(); drawGrid(); return; }
       rows.forEach(r => { const p = S.products.find(x => x.id === r.id);
@@ -118,5 +118,5 @@ startMenuSync = function () {
     } catch (e) {}
   };
   MENU_SYNC = setInterval(tick, 20000);
-  if (!startMenuSync._vis) { startMenuSync._vis = true; document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#pgrid') && isFoodShop()) tick(); }); }
+  if (!startMenuSync._vis) { startMenuSync._vis = true; document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#pgrid')) tick(); }); }
 };
