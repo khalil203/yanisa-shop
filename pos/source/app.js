@@ -1,6 +1,6 @@
 /* Shop POS — free, open POS + stock web app.  Data: Supabase.  Hosting: GitHub Pages. */
 'use strict';
-const VERSION = '5.9.9';
+const VERSION = '5.9.10';
 const sb = supabase.createClient(window.POS_CONFIG.url, window.POS_CONFIG.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 
 /* ================= i18n ================= */
@@ -428,6 +428,7 @@ function flyToCart(card) {
 }
 
 /* ================= POS ================= */
+function catInk(hex) { const m = String(hex || '').replace('#', '').match(/^([0-9a-f]{6})/i); if (!m) return '#fff'; const n = parseInt(m[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#1f2937' : '#fff'; }
 function catColor(id) { return S.categories.find(c => c.id === id)?.color || '#6366f1'; }
 /* display preferences (per device) */
 const VIEW_DEF = { size: 170, fit: 'cover', ratio: '1', showStock: true, overlay: false, layout: 'grid', sort: 'name', stats: true, radius: 16, sound: true, voice: false, vol: 0.6 };
@@ -521,7 +522,7 @@ VIEWS.pos = pg => {
   const drawCats = () => {
     const cats = [{id: 'all', name: '🏠 ' + t('All')}, {id: 'fav', name: '★ ' + (LANG === 'th' ? 'รายการโปรด' : 'Favorites')}, {id: 'best', name: '🔥 ' + (LANG === 'th' ? 'ขายดี' : 'Best sellers')}, {id: 'recent', name: '🕘 ' + (LANG === 'th' ? 'ขายล่าสุด' : 'Recently sold')}, ...S.categories];
     if (!$('#cats')) return;
-    $('#cats').innerHTML = cats.map(c => `<button class="tab ${S.cat === c.id ? 'on' : ''}" data-c="${c.id}" ${c.color ? `style="--cc:${esc(c.color)}"` : ''}>${c.icon ? esc(c.icon) + ' ' : c.color ? '<i class="dot"></i>' : ''}${esc(c.name)} <small>${countIn(c.id)}</small></button>`).join('');
+    $('#cats').innerHTML = cats.map(c => `<button class="tab ${S.cat === c.id ? 'on' : ''}" data-c="${c.id}" ${c.color ? `style="--cc:${esc(c.color)};--ct:${catInk(c.color)}"` : ''}>${c.icon ? esc(c.icon) + ' ' : c.color ? '<i class="dot"></i>' : ''}${esc(c.name)} <small>${countIn(c.id)}</small></button>`).join('');
     $$('#cats .tab').forEach(b => b.onclick = () => { S.cat = b.dataset.c; drawCats(); drawGrid(); });
   };
   const s = $('#psearch');

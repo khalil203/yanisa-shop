@@ -1814,3 +1814,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .po-act{display:flex;flex-wrap:wrap;gap:6px}.po-act .btn{min-height:40px}
 @media(max-width:480px){#poList{grid-template-columns:1fr}}
 .po-top a.btn{text-decoration:none}
+/* v5.9.10 coloured category tabs: tinted when idle, filled with the category colour when picked */
+html.v5 .cats .tab[style*="--cc"],.cats .tab[style*="--cc"]{background:#fff;background:color-mix(in srgb,var(--cc) 20%,#fff)!important;border:2px solid var(--cc)!important;color:#1f2937;font-weight:600}
+html.v5 .cats .tab.on[style*="--cc"],.cats .tab.on[style*="--cc"]{background:var(--cc)!important;color:var(--ct,#fff)!important;border-color:var(--cc)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--cc) 45%,transparent)!important}
+html.v5 .cats .tab.on[style*="--cc"] small,.cats .tab.on[style*="--cc"] small{background:#ffffff55;color:inherit}
+.cats .tab[style*="--cc"] .dot{box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+html.v5 .cats .tab.on[style*="--cc"]~.cat-ind,.cats:has(.tab.on[style*="--cc"]) .cat-ind{opacity:0}
