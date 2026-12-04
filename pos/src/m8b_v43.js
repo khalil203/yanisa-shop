@@ -111,7 +111,7 @@ VIEWS.products = pg => {
     { const ord = catOrder(), k = p => { const c = psCid(p); return c ? ord[c] : 1e6; }; list.sort((a, b) => k(a) - k(b)); }   // stable: keeps the name order inside each category
     const card = p => { const st = !p.track_stock ? '' : p.stock <= 0 ? 'bad' : p.stock <= p.low_stock ? 'warn' : 'ok'; const pr = itemPromosFor(p)[0];
       return `<div class="pm ${p.active === false ? 'off' : ''}" data-id="${p.id}">
-        <div class="pm-img" style="${p.image_url ? `background-image:url('${esc(p.image_url)}')` : `background:linear-gradient(135deg,${esc(p.tile_color || catColor(p.category_id))},${esc(p.tile_color || catColor(p.category_id))}aa)`}">
+        <div class="pm-img" style="${p.image_url ? `background-image:url('${esc(p.image_url)}')` : `background:linear-gradient(135deg,${esc(p.tile_color || catColor(p.category_id))},${esc(p.tile_color || catColor(p.category_id))}aa);color:${catInk(p.tile_color || catColor(p.category_id))}`}">
           ${p.image_url ? '' : `<span>${esc([...p.name].slice(0, 2).join(''))}</span>`}
           ${p.favorite ? '<i class="pm-fav">★</i>' : ''}${pr || num(p.promo_price) > 0 ? `<i class="pm-promo">🏷️ ${esc(pr ? promoLabel(pr) : 'โปร ฿' + money(p.promo_price))}</i>` : ''}${p.active === false ? '<i class="pm-off">ปิดขาย</i>' : ''}
           <div class="pm-acts">${canDo('manage_inventory') && p.track_stock ? '<button data-act="in" title="รับเข้า">➕</button><button data-act="out" title="เบิกออก">➖</button>' : ''}${canDo('manage_inventory') && p.track_stock ? '' : '<button data-act="edit" title="แก้ไขสินค้า">✏️</button>'}</div>${num(p.price) > 0 && num(p.cost) > num(p.price) ? '<i class="pm-loss" title="ราคาขายต่ำกว่าต้นทุน">💸 ต่ำกว่าทุน</i>' : ''}</div>

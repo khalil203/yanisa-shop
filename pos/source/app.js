@@ -1,6 +1,6 @@
 /* Shop POS — free, open POS + stock web app.  Data: Supabase.  Hosting: GitHub Pages. */
 'use strict';
-const VERSION = '5.9.10';
+const VERSION = '5.9.11';
 const sb = supabase.createClient(window.POS_CONFIG.url, window.POS_CONFIG.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 
 /* ================= i18n ================= */
@@ -447,7 +447,7 @@ function productCard(p) {
   const out = p.track_stock && p.stock <= 0, low = p.track_stock && !out && p.stock <= p.low_stock;
   const inCart = S.cart.find(l => l.product_id === p.id)?.qty || 0;
   const bg = p.tile_color || catColor(p.category_id);
-  const img = isImg(p) ? `style="background-image:url('${esc(p.image_url)}');background-color:${esc(bg)}22"` : `style="background:linear-gradient(135deg,${esc(bg)},${esc(bg)}bb)"`;
+  const img = isImg(p) ? `style="background-image:url('${esc(p.image_url)}');background-color:${esc(bg)}22"` : `style="background:linear-gradient(135deg,${esc(bg)},${esc(bg)}bb);color:${catInk(bg)}"`;
   return `<div class="pcard ${out ? 'out' : ''}" data-id="${p.id}">
     <div class="img ${isImg(p) ? 'has' : ''}" ${img}>${isImg(p) ? '' : `<span>${esc([...p.name].slice(0, 2).join(''))}</span>`}
       ${p.favorite ? '<i class="fav">★</i>' : ''}${inCart ? `<i class="incart">${qtyf(inCart)}</i>` : ''}
