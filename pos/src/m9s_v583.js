@@ -109,6 +109,9 @@ startMenuSync = function () {
     if (!$('#pgrid') || document.hidden || !navigator.onLine) return;
     try {
       const rows = await q(sb.from('products').select('id,name,price,online_price,promo_price,wholesale_price,cost,stock,unit,barcode,image_url,active,sold_out,options,category_id,track_stock,favorite,tile_color').eq('shop_id', S.shop.id));
+      const cats = await q(sb.from('categories').select('id,name,color,sort,icon').eq('shop_id', S.shop.id));
+      const sig = l => JSON.stringify([...l].map(c => [c.id, c.name, c.color || '', +c.sort || 0, c.icon || '']).sort((x, y) => x[0] < y[0] ? -1 : 1));
+      if (sig(cats) !== sig(S.categories)) { await freshCatalog(); if (S.page === 'pos' && !$('.mbg')) go('pos'); else drawGrid(); return; }
       const ids = new Set(S.products.map(p => p.id));
       if (rows.some(r => !ids.has(r.id)) || rows.length !== S.products.length) { await freshCatalog(); drawGrid(); return; }
       rows.forEach(r => { const p = S.products.find(x => x.id === r.id);
