@@ -98,13 +98,16 @@ const _dash42 = VIEWS.dashboard;
 VIEWS.dashboard = pg => {
   _dash42(pg);
   pg.insertAdjacentHTML('afterbegin', `<div class="dstrip" id="dstrip"><div class="skel"><i></i></div></div>`);
-  (async () => {
+  dstripLoad(false);
+};
+/* today / month strip — also re-run quietly every 30 s while the dashboard is open, so every device stays in step */
+async function dstripLoad(quiet) {
+  return (async () => {
     const d0 = new Date(); d0.setHours(0, 0, 0, 0); const m0 = new Date(d0.getFullYear(), d0.getMonth(), 1);
     const y0 = new Date(d0 - 864e5);
-    const [ms, pays, items] = await Promise.all([
+    const [ms, pays] = await Promise.all([
       fetchAll(() => sb.from('sales').select('total,refunded_total,cost_total,vat,created_at').eq('shop_id', S.shop.id).neq('status', 'void').gte('created_at', y0 < m0 ? y0.toISOString() : m0.toISOString())),
       fetchAll(() => sb.from('sale_payments').select('method,amount,created_at,sales!inner(status)').eq('shop_id', S.shop.id).neq('sales.status', 'void').gte('created_at', d0.toISOString())),
-      fetchAll(() => sb.from('sale_items').select('product_id,qty,price,discount,refunded_qty,sales!inner(created_at,status)').eq('shop_id', S.shop.id).neq('sales.status', 'void').gte('sales.created_at', m0.toISOString())),
     ]);
     const net = r => num(r.total) - num(r.refunded_total);
     const today = ms.filter(r => new Date(r.created_at) >= d0), yest = ms.filter(r => new Date(r.created_at) >= y0 && new Date(r.created_at) < d0), month = ms.filter(r => new Date(r.created_at) >= m0);
@@ -114,19 +117,9 @@ VIEWS.dashboard = pg => {
     const tile = (k, v, sub = '', cls = '') => `<div class="dtile ${cls}"><small>${k}</small><b data-c="${v}">${baht(v)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
     el.innerHTML = tile('ยอดขายวันนี้', sum(today), `${today.length} บิล · ${trend(sum(today), sum(yest))} จากเมื่อวาน`, 'hero') + tile('ยอดขายเดือนนี้', sum(month), `${month.length} บิล`)
       + tile('รับเงินสดวันนี้', cash, 'ก่อนหักคืนเงิน') + tile('รับโอน / สแกน / บัตร วันนี้', other, 'ก่อนหักคืนเงิน');
-    $$('.dtile b', el).forEach(b => countTo(b, +b.dataset.c, baht));
-    const byCat = {};
-    items.forEach(i => { const p = S.products.find(x => x.id === i.product_id); const k = p ? catName(p.category_id) || 'ไม่มีหมวด' : 'สินค้านอกระบบ';
-      byCat[k] = (byCat[k] || 0) + (num(i.qty) - num(i.refunded_qty)) * num(i.price) - num(i.discount); });
-    const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 10);
-    if (cats.length) {
-      el.insertAdjacentHTML('afterend', `<div class="card" id="dcat" style="margin-bottom:14px"><b>ยอดขายตามหมวดหมู่ (เดือนนี้)</b><div class="chartbox" style="height:240px"><canvas id="cCat"></canvas></div></div>`);
-      await loadChart();
-      chart('cCat', { type: 'bar', data: { labels: cats.map(c => c[0]), datasets: [{ data: cats.map(c => r2(c[1])), backgroundColor: cats.map((_, i) => `hsl(${220 + i * 23},70%,${50 + (i % 3) * 6}%)`), borderRadius: 8 }] },
-        options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => baht(c.raw) } } }, scales: { x: { ticks: { callback: v => money(v) } } } } });
-    }
-  })().catch(e => { const el = $('#dstrip'); if (el) el.innerHTML = ''; console.warn(e); });
-};
+    if (quiet) $$('.dtile b', el).forEach(b => b.textContent = baht(+b.dataset.c)); else $$('.dtile b', el).forEach(b => countTo(b, +b.dataset.c, baht));
+  })().catch(e => { const el = $('#dstrip'); if (el && !quiet) el.innerHTML = ''; console.warn(e); });
+}
 
 /* ---------- bulk product editing ---------- */
 const _products42 = VIEWS.products;
