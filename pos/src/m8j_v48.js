@@ -67,7 +67,7 @@ const CAT_COLORS = ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#22c55e', '#14b
 const CAT_ICONS = ['🥩', '🐷', '🍗', '🐟', '🦐', '🥚', '🥬', '🍎', '🍌', '🍉', '🍚', '🍜', '🍞', '🧀', '🥫', '🧂', '🌶️', '🥤', '🧃', '🍺', '☕', '🧊', '🍬', '🍪', '🍦', '🧴', '🧻', '🧼', '🚬', '💊', '🔋', '🛒', '📦', '⭐'];
 categoryManager = function (after) {
   const edit = canDo('edit_products');
-  let newIcon = '', newColor = '';
+  let newIcon = '', newColor = '', newText = '';
   const m = modal('🗂️ หมวดหมู่สินค้า', `
     ${edit ? `<div class="cm-add"><button type="button" class="cm-ic" id="cnic" title="เลือกไอคอน">＋</button><input class="in" id="cnn" placeholder="ชื่อหมวดใหม่ เช่น หมูสด, เครื่องดื่ม, ผักผลไม้…"><button type="button" class="cm-sw" id="cnc" title="สีปุ่ม">ไม่มีสี</button><button type="button" class="btn p" id="cna">＋ เพิ่ม</button></div>` : ''}
     <div class="cm-list" id="cml"></div>`, { wide: true, foot: `${edit ? '<button type="button" class="btn" id="cmsort">ก-ฮ เรียงตามชื่อ</button>' : ''}<span style="flex:1"></span><button type="button" class="btn p" data-c>เสร็จ</button>` });
@@ -86,22 +86,24 @@ categoryManager = function (after) {
   const colorPick = (anchor, c, cb) => {
     $('.cm-pop')?.remove();
     const r = anchor.getBoundingClientRect(), PRE = ['#EC407A', '#C80815', '#98FB98', '#1E90FF', '#CEA2FD', '#FFFF00', ...CAT_COLORS];
-    let cur = c.color || '';
+    let cur = c.color || '', txt = c.text_color || '';
     m.insertAdjacentHTML('beforeend', `<div class="cm-pop cm-cpop" style="top:${Math.min(r.bottom + 4, innerHeight - 330)}px;left:${Math.max(8, Math.min(r.left - 150, innerWidth - 308))}px">
       <div class="cp-prev"><span class="cp-tab">${esc(c.name)} <small>12</small></span></div>
       <div class="cp-sw">${PRE.map(x => `<button type="button" data-v="${x}" style="background:${x}" title="${x}"></button>`).join('')}</div>
       <div class="cp-row"><input type="color" id="cpc" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : '#3b82f6'}"><input class="in" id="cph" maxlength="12" placeholder="#RRGGBB" value="${esc(cur)}"></div>
+      <div class="cp-txt"><span>สีตัวอักษร</span><div class="seg">${[['', 'อัตโนมัติ'], ['#FFFFFF', 'ขาว'], ['#000000', 'ดำ']].map(([v, l]) => `<button type="button" data-t="${v}">${l}</button>`).join('')}</div></div>
       <div class="cp-row"><button type="button" class="btn sm" data-none>ไม่มีสี</button><span style="flex:1"></span><button type="button" class="btn sm p" data-ok>ใช้สีนี้</button></div></div>`);
     const pop = $('.cm-pop', m), prev = $('.cp-tab', pop);
-    const show = v => { cur = v; if (v) { prev.style.background = v; prev.style.color = catInk(v); prev.style.border = '0'; } else { prev.style.background = '#fff'; prev.style.color = '#1e293b'; prev.style.border = '1px solid var(--line)'; }
+    const show = v => { cur = v; $$('[data-t]', pop).forEach(b => b.classList.toggle('on', b.dataset.t === txt)); if (v) { prev.style.background = v; prev.style.color = txt || catInk(v); prev.style.border = '0'; } else { prev.style.background = '#fff'; prev.style.color = '#1e293b'; prev.style.border = '1px solid var(--line)'; }
       $('#cph', pop).value = v; if (/^#[0-9a-f]{6}$/i.test(v)) $('#cpc', pop).value = v; $$('[data-v]', pop).forEach(b => b.classList.toggle('on', b.dataset.v.toLowerCase() === (v || '').toLowerCase())); };
     show(cur);
-    const done = v => { pop.remove(); cb(v); };
+    const done = (v, t) => { pop.remove(); cb(v, t); };
+    $$('[data-t]', pop).forEach(b => b.onclick = () => { txt = b.dataset.t; show(cur); });
     $$('[data-v]', pop).forEach(b => b.onclick = () => show(b.dataset.v));
     $('#cpc', pop).oninput = e => show(e.target.value.toUpperCase());
     $('#cph', pop).oninput = e => { let v = e.target.value.trim().replace(/^0x(ff)?/i, '#'); if (v && v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{6}$/i.test(v)) show(v.toUpperCase()); };
-    $('[data-none]', pop).onclick = () => done('');
-    $('[data-ok]', pop).onclick = () => done(cur);
+    $('[data-none]', pop).onclick = () => done('', '');
+    $('[data-ok]', pop).onclick = () => done(cur, cur ? txt : '');
     setTimeout(() => document.addEventListener('click', function off(ev) { if (!pop.isConnected) return document.removeEventListener('click', off, true); if (!pop.contains(ev.target)) { pop.remove(); document.removeEventListener('click', off, true); } }, true), 0);
   };
   const draw = () => {
@@ -109,7 +111,7 @@ categoryManager = function (after) {
     $('#cml', m).innerHTML = list.map((c, i) => `<div class="cm-row" data-id="${c.id}" style="--cc:${esc(c.color || '#cbd5e1')}">
       <button type="button" class="cm-ic" data-ic2 ${edit ? '' : 'disabled'}>${esc(c.icon || '') || '<span style="opacity:.4">＋</span>'}</button>
       <input class="in" data-nm value="${esc(c.name)}" ${edit ? '' : 'disabled'}>
-      <button type="button" class="cm-sw" data-cl ${c.color ? `style="background:${esc(c.color)};color:${catInk(c.color)}"` : ''} title="สีปุ่ม" ${edit ? '' : 'disabled'}>${c.color ? '🎨 สี' : 'ไม่มีสี'}</button>
+      <button type="button" class="cm-sw" data-cl ${c.color ? `style="background:${esc(c.color)};color:${catText(c)}"` : ''} title="สีปุ่ม" ${edit ? '' : 'disabled'}>${c.color ? '🎨 สี' : 'ไม่มีสี'}</button>
       <button type="button" class="btn sm cm-cnt" data-see title="ดูสินค้าในหมวด">${cnt(c.id)} สินค้า</button>
       ${edit ? `<button type="button" class="btn sm" data-up ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn sm" data-dn ${i < list.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="btn sm bad" data-del>✕</button>` : ''}</div>`).join('')
       || '<div class="brempty">ยังไม่มีหมวดหมู่ — เพิ่มด้านบนได้เลย</div>';
@@ -118,7 +120,7 @@ categoryManager = function (after) {
       $('[data-see]', el).onclick = () => { m.close(); go('products'); setTimeout(() => { const s = $('#pc'); if (s) { s.value = c.id; s.dispatchEvent(new Event('change')); s.dispatchEvent(new Event('input')); } }, 400); };
       if (!edit) return;
       $('[data-nm]', el).onchange = e => { const v = e.target.value.trim(); if (!v) return draw(); if (S.categories.some(x => x !== c && x.name === v)) { toast('มีชื่อหมวดนี้แล้ว', 'bad'); return draw(); } save(c, { name: v }); };
-      $('[data-cl]', el).onclick = ev => { ev.stopPropagation(); colorPick(ev.currentTarget, c, async v => { await save(c, { color: v }); draw(); }); };
+      $('[data-cl]', el).onclick = ev => { ev.stopPropagation(); colorPick(ev.currentTarget, c, async (v, t) => { await save(c, { color: v, text_color: t || '' }); draw(); }); };
       $('[data-ic2]', el).onclick = ev => { ev.stopPropagation(); iconPick(ev.currentTarget, async v => { await save(c, { icon: v || null }); draw(); }); };
       const move = async d => { const o = list[i + d]; if (!o) return; list.splice(i, 1); list.splice(i + d, 0, c);
         await Promise.all(list.map((x, k) => num(x.sort) === k ? null : save(x, { sort: k }))); draw(); };
@@ -133,14 +135,14 @@ categoryManager = function (after) {
     });
   };
   if (edit) {
-    const paintNew = () => { const b = $('#cnc', m); b.style.background = newColor || ''; b.style.color = newColor ? catInk(newColor) : ''; b.textContent = newColor ? '🎨 สี' : 'ไม่มีสี'; };
-    $('#cnc', m).onclick = ev => { ev.stopPropagation(); colorPick(ev.currentTarget, { name: $('#cnn', m).value.trim() || 'หมวดใหม่', color: newColor }, v => { newColor = v; paintNew(); }); };
+    const paintNew = () => { const b = $('#cnc', m); b.style.background = newColor || ''; b.style.color = newColor ? (newText || catInk(newColor)) : ''; b.textContent = newColor ? '🎨 สี' : 'ไม่มีสี'; };
+    $('#cnc', m).onclick = ev => { ev.stopPropagation(); colorPick(ev.currentTarget, { name: $('#cnn', m).value.trim() || 'หมวดใหม่', color: newColor, text_color: newText }, (v, t) => { newColor = v; newText = t || ''; paintNew(); }); };
     $('#cnic', m).onclick = ev => { ev.stopPropagation(); iconPick(ev.currentTarget, v => { newIcon = v; $('#cnic', m).textContent = v || '＋'; }); };
     const add = async () => {
       const name = $('#cnn', m).value.trim(); if (!name) return $('#cnn', m).focus();
       if (S.categories.some(x => x.name === name)) return toast('มีชื่อหมวดนี้แล้ว', 'bad');
-      try { S.categories.push(await q(sb.from('categories').insert({ shop_id: S.shop.id, name, color: newColor || '', icon: newIcon || null, sort: S.categories.length }).select().single()));
-        $('#cnn', m).value = ''; newIcon = ''; $('#cnic', m).textContent = '＋'; newColor = ''; paintNew(); draw(); toast('เพิ่มหมวดแล้ว', 'ok'); } catch (e) { fail(e); }
+      try { S.categories.push(await q(sb.from('categories').insert({ shop_id: S.shop.id, name, color: newColor || '', text_color: newText || '', icon: newIcon || null, sort: S.categories.length }).select().single()));
+        $('#cnn', m).value = ''; newIcon = ''; $('#cnic', m).textContent = '＋'; newColor = ''; newText = ''; paintNew(); draw(); toast('เพิ่มหมวดแล้ว', 'ok'); } catch (e) { fail(e); }
     };
     $('#cna', m).onclick = add; $('#cnn', m).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
     $('#cmsort', m).onclick = async () => { const l = [...S.categories].sort((a, b) => a.name.localeCompare(b.name, 'th')); await Promise.all(l.map((x, k) => save(x, { sort: k }))); draw(); };
