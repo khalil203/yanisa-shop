@@ -39,7 +39,7 @@ productForm = function (p = {}, after) {
   if (cs && !$('.pf-chips.c', m)) {
     cs.closest('.fg, label, div')?.insertAdjacentHTML('beforeend', '<div class="pf-chips c"></div>');
     const drawC = () => { const box = $('.pf-chips.c', m); if (!box) return;
-      box.innerHTML = [...S.categories].sort((a, b) => num(a.sort) - num(b.sort)).map(c => `<button type="button" data-c="${c.id}" class="${cs.value === c.id ? 'on' : ''}" style="--cc:${esc(c.color || '#6366f1')}">${c.icon ? esc(c.icon) + ' ' : '<i></i>'}${esc(c.name)}</button>`).join('')
+      box.innerHTML = [...S.categories].sort((a, b) => num(a.sort) - num(b.sort)).map(c => `<button type="button" data-c="${c.id}" class="${cs.value === c.id ? 'on' : ''}" ${catAttr(c)}>${c.icon ? esc(c.icon) + ' ' : '<i></i>'}${esc(c.name)}</button>`).join('')
         + '<button type="button" data-c="+" class="add">＋ หมวดใหม่</button>';
       $$('[data-c]', box).forEach(b => b.onclick = () => {
         if (b.dataset.c === '+') return $('#pcatm', m)?.click();

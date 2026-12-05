@@ -1,6 +1,6 @@
 /* Shop POS — free, open POS + stock web app.  Data: Supabase.  Hosting: GitHub Pages. */
 'use strict';
-const VERSION = '5.9.18';
+const VERSION = '5.9.19';
 const sb = supabase.createClient(window.POS_CONFIG.url, window.POS_CONFIG.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 
 /* ================= i18n ================= */
@@ -428,6 +428,7 @@ function flyToCart(card) {
 }
 
 /* ================= POS ================= */
+function catAttr(c) { return c && c.color ? `data-col style="--cc:${esc(c.color)};--ct:${catText(c)}"` : ''; }   /* same filled colour as the sales-screen tabs */
 function catText(c) { return c && /^#[0-9a-f]{6}$/i.test(c.text_color || '') ? c.text_color : catInk(c && c.color); }
 function catInk(hex) { const m = String(hex || '').replace('#', '').match(/^([0-9a-f]{6})/i); if (!m) return '#fff'; const n = parseInt(m[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#1f2937' : '#fff'; }
 function catColor(id) { return S.categories.find(c => c.id === id)?.color || '#6366f1'; }

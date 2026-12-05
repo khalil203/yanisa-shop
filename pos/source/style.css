@@ -1897,3 +1897,9 @@ html.v5 .cats .tab.on[style*="--cc"]::after,.cats .tab.on[style*="--cc"]::after{
 .cs-empty{padding:8px 0;margin:0}
 @media(max-width:560px){.cs-row{grid-template-columns:18px 10px minmax(60px,1fr) 52px 38px auto;gap:0 6px}.cs-kpi b{font-size:16px}}
 .cs-ln[data-sale]{cursor:pointer}.cs-ln[data-sale]:hover{background:var(--soft,#f5f8fc)}.cs-amt .cs-go{font-size:16px;margin-left:2px}
+/* v5.9.19 category chips everywhere (products, stock, count, receive, barcode book) = same filled colour as the sales screen */
+[data-col]{background:var(--cc)!important;color:var(--ct,#fff)!important;border-color:transparent!important;font-weight:700!important;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+[data-col]>i:first-child{display:none!important}
+[data-col] b,[data-col] small{background:rgba(0,0,0,.14)!important;color:inherit!important}
+[data-col].on{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.28)!important;filter:saturate(1.15)}
+[data-col] em{color:inherit!important}

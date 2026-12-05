@@ -25,10 +25,10 @@ personalUse = function () {
     .filter(p => !search || p.name.toLowerCase().includes(search) || (p.barcode || '').includes(search) || (p.sku || '').toLowerCase().includes(search));
   const drawTake = () => {
     const cats = S.categories.filter(c => S.products.some(p => p.active !== false && p.category_id === c.id));
-    const chip = (id, label, color) => `<button class="bcs-chip ${cat === id ? 'on' : ''}" data-pc="${id}" style="--cc:${color || 'var(--brand)'}"><i></i><span>${esc(label)}</span></button>`;
+    const chip = (id, label, color) => `<button class="bcs-chip ${cat === id ? 'on' : ''}" data-pc="${id}" ${color && color.id ? catAttr(color) : `style="--cc:${color || 'var(--brand)'}"`}><i></i><span>${esc(label)}</span></button>`;
     body().innerHTML = `<div class="pu-top"><div class="sbox" style="flex:1"><span>🔍</span><input class="in" id="puq" placeholder="ค้นหา / สแกนบาร์โค้ด" autocomplete="off" inputmode="none"></div>
         <button class="btn p" id="pucam">📷 สแกน</button></div>
-      <div class="bcs pu-cats">${chip('', 'ทั้งหมด')}${cats.map(c => chip(c.id, c.name, c.color || catColor(c.id))).join('')}${S.products.some(p => !p.category_id) ? chip('_none', 'ไม่มีหมวด', '#94a3b8') : ''}</div>
+      <div class="bcs pu-cats">${chip('', 'ทั้งหมด')}${cats.map(c => chip(c.id, c.name, c.color ? c : '#cbd5e1')).join('')}${S.products.some(p => !p.category_id) ? chip('_none', 'ไม่มีหมวด', '#94a3b8') : ''}</div>
       <div class="pu-grid" id="puGrid"></div>`;
     const q0 = $('#puq', m);
     q0.addEventListener('pointerdown', () => q0.setAttribute('inputmode', 'search'));

@@ -15,7 +15,7 @@ stockCountSheet = function (after) {
   const save = () => localStorage.setItem(key, JSON.stringify(counted));
   const drawCats = () => {
     const all = allTracked(), cats = [...S.categories].sort((a, b) => num(a.sort) - num(b.sort)).filter(c => all.some(p => p.category_id === c.id));
-    const chip = (id, label, items) => { const d = items.filter(p => p.id in counted).length; return `<button type="button" data-cc="${id}" class="${cat === id ? 'on' : ''}" ${id && id !== '_none' ? `style="--cc:${esc(S.categories.find(c => c.id === id)?.color || '#6366f1')}"` : ''}>${label}<small>${d}/${items.length}</small>${items.length && d === items.length ? '<em>✓</em>' : ''}</button>`; };
+    const chip = (id, label, items) => { const d = items.filter(p => p.id in counted).length; return `<button type="button" data-cc="${id}" class="${cat === id ? 'on' : ''}" ${id && id !== '_none' ? catAttr(S.categories.find(c => c.id === id)) : ''}>${label}<small>${d}/${items.length}</small>${items.length && d === items.length ? '<em>✓</em>' : ''}</button>`; };
     $('#cscat', m).innerHTML = chip('', '🗂️ ทุกหมวด', all) + cats.map(c => chip(c.id, `${c.icon ? esc(c.icon) + ' ' : '<i></i>'}${esc(c.name)}`, all.filter(p => p.category_id === c.id))).join('')
       + (all.some(p => !p.category_id) ? chip('_none', 'ไม่มีหมวด', all.filter(p => !p.category_id)) : '');
     $$('[data-cc]', m).forEach(b => b.onclick = () => { cat = b.dataset.cc; localStorage.setItem('pos_count_cat', cat); drawCats(); draw(); });

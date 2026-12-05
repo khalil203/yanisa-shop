@@ -4,8 +4,8 @@ function bcCatSlider(cat, tab, v, list) {
   const cnt = id => base.filter(p => (id === '_none' ? !p.category_id : p.category_id === id)).length;
   const cats = S.categories.filter(c => cnt(c.id));
   const none = cnt('_none');
-  const chip = (id, label, n, color) => `<button class="bcs-chip ${cat === id ? 'on' : ''}" data-bcc="${id}" style="--cc:${color || 'var(--brand)'}"><i></i><span>${esc(label)}</span><b>${n}</b></button>`;
-  return `<div class="bcs-wrap"><div class="bcs">${chip('', 'ทั้งหมด', base.length)}${cats.map(c => chip(c.id, c.name, cnt(c.id), c.color || catColor(c.id))).join('')}${none ? chip('_none', 'ไม่มีหมวด', none, '#94a3b8') : ''}</div></div>`;
+  const chip = (id, label, n, color) => `<button class="bcs-chip ${cat === id ? 'on' : ''}" data-bcc="${id}" ${color && color.id ? catAttr(color) : `style="--cc:${color || 'var(--brand)'}"`}><i></i><span>${esc(label)}</span><b>${n}</b></button>`;
+  return `<div class="bcs-wrap"><div class="bcs">${chip('', 'ทั้งหมด', base.length)}${cats.map(c => chip(c.id, c.name, cnt(c.id), c.color ? c : '#cbd5e1')).join('')}${none ? chip('_none', 'ไม่มีหมวด', none, '#94a3b8') : ''}</div></div>`;
 }
 function bcCard(p, on, isPromo) {
   const bg = p.tile_color || catColor(p.category_id);
