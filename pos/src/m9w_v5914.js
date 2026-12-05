@@ -71,9 +71,15 @@ async function csDetail(c) {
       <div class="tbl-wrap"><table class="tbl cs-t"><thead><tr><th>สินค้า</th><th class="r">จำนวน</th><th class="r">ยอด</th>${pr ? '<th class="r">กำไร</th>' : ''}<th class="r">%</th></tr></thead><tbody>
       ${list.map(i => `<tr><td>${esc(i.name)}</td><td class="r">${qtyf(i.qty)}</td><td class="r"><b>${money(i.total)}</b></td>${pr ? `<td class="r ${i.total - i.cost < 0 ? 'bad' : ''}">${money(i.total - i.cost)}</td>` : ''}<td class="r muted">${csPct(i.total, tot)}</td></tr>`).join('')}</tbody></table></div>
       <h4 class="cs-h4">ทุกรายการขาย (${rows.length})</h4>
-      <div class="cs-rec">${rows.map(r => `<div class="cs-ln"><div class="cs-l1"><b>${esc(r.name)}</b>${r.channel === 'lineman' ? ' <span class="chip ok">LINE MAN</span>' : ''}<span class="muted">${qtyf(r.qty)} × ${money(r.price)}</span></div>
-        <b class="cs-amt">฿${money(r.total)}</b><div class="cs-l2 muted">${time(r.at)} · บิล ${esc(r.bill_no || '-')} · ${esc(r.cashier || '')} ${r.pay === 'cash' ? '💵 เงินสด' : '📱 โอน/สแกน'}</div></div>`).join('') || '<p class="muted">ไม่มีรายการ</p>'}</div>`;
+      <div class="cs-rec">${rows.map(r => `<div class="cs-ln" role="button" tabindex="0" data-sale="${esc(r.sale_id || '')}" title="ดูบิล"><div class="cs-l1"><b>${esc(r.name)}</b>${r.channel === 'lineman' ? ' <span class="chip ok">LINE MAN</span>' : ''}<span class="muted">${qtyf(r.qty)} × ${money(r.price)}</span></div>
+        <b class="cs-amt">฿${money(r.total)} <span class="cs-go">›</span></b><div class="cs-l2 muted">${time(r.at)} · 🧾 บิล ${esc(r.bill_no || '-')} · ${esc(r.cashier || '')} ${r.pay === 'cash' ? '💵 เงินสด' : '📱 โอน/สแกน'}</div></div>`).join('') || '<p class="muted">ไม่มีรายการ</p>'}</div>`;
+    $$('.cs-ln[data-sale]', m).forEach(el => { const go = () => csOpenBill(el.dataset.sale); el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   } catch (e) { fail(e); m.close(); }
+}
+/* tap a sale line → the full bill (receipt, payments, refunds, reprint) */
+async function csOpenBill(id) {
+  if (!id) return;
+  try { const sale = await q(sb.from('sales').select('*').eq('id', id).single()); await billDetail(sale, () => csLoad(true)); } catch (e) { fail(e); }
 }
 /* keep the dashboard live: tiles + categories every 30 s and whenever the app comes back to the front */
 function csTick() { if (S.page !== 'dashboard' || document.visibilityState !== 'visible' || $('.mbg')) return; if (typeof dstripLoad === 'function') dstripLoad(true); csLoad(true); }

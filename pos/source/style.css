@@ -1896,3 +1896,4 @@ html.v5 .cats .tab.on[style*="--cc"]::after,.cats .tab.on[style*="--cc"]::after{
 .cs-chip.sm{font-size:12px;padding:3px 8px;font-weight:600}
 .cs-empty{padding:8px 0;margin:0}
 @media(max-width:560px){.cs-row{grid-template-columns:18px 10px minmax(60px,1fr) 52px 38px auto;gap:0 6px}.cs-kpi b{font-size:16px}}
+.cs-ln[data-sale]{cursor:pointer}.cs-ln[data-sale]:hover{background:var(--soft,#f5f8fc)}.cs-amt .cs-go{font-size:16px;margin-left:2px}
