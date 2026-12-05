@@ -38,11 +38,11 @@ function csDraw() {
   const d = CS.data || { total: 0, profit: 0, bills: 0, cats: [] }, tot = num(d.total), pr = canDo('view_profit');
   $('#cstitle').textContent = `ยอดขายตามหมวดหมู่ (${csRangeName()})`; $('#cslbl').textContent = csLabel();
   $('#cssum').innerHTML = `<div class="stat"><span>ยอดขาย</span><b>฿${money(tot)}</b></div>${pr ? `<div class="stat"><span>กำไรขั้นต้น</span><b class="${num(d.profit) < 0 ? 'bad' : 'ok'}">฿${money(d.profit)}</b><small>${csPct(num(d.profit), tot)}%</small></div>` : ''}<div class="stat"><span>บิล</span><b>${qtyf(d.bills)}</b></div>`;
-  if (!d.cats.length) { $('#csbars').innerHTML = '<p class="muted" style="padding:10px 0">ยังไม่มียอดขายในช่วงนี้</p>'; return; }
+  if (!d.cats.length && !tot) { $('#csbars').innerHTML = '<p class="muted" style="padding:10px 0">ยังไม่มียอดขายในช่วงนี้</p>'; return; }
   const max = Math.max(...d.cats.map(c => num(c.sales)), 1);
-  $('#csbars').innerHTML = d.cats.map(c => `<button type="button" class="cs-bar" data-c="${esc(c.id)}">
+  $('#csbars').innerHTML = d.cats.map(c => `<button type="button" class="cs-bar ${num(c.sales) ? '' : 'zero'}" data-c="${esc(c.id)}">
       <span class="cs-nm"><span class="cs-chip" ${csChip(c)}>${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span></span>
-      <span class="cs-tr"><i style="width:${Math.max(2, num(c.sales) / max * 100)}%;background:${esc(c.color || 'var(--brand)')}"></i></span>
+      <span class="cs-tr"><i style="width:${num(c.sales) ? Math.max(2, num(c.sales) / max * 100) : 0}%;background:${esc(c.color || 'var(--brand)')}"></i></span>
       <span class="cs-v"><b>฿${money(c.sales)}</b><small>${csPct(num(c.sales), tot)}% · ${qtyf(c.qty)} ชิ้น${pr ? ` · กำไร ${money(c.profit)}` : ''}</small></span><span class="cs-go">›</span></button>`).join('')
     + '<p class="muted cs-tip">แตะหมวดเพื่อดูทุกรายการขาย</p>';
   $$('.cs-bar', box).forEach(b => b.onclick = () => csDetail(d.cats.find(c => c.id === b.dataset.c)));
