@@ -24,7 +24,7 @@ function csDashPanel() {
   if (S.page !== 'dashboard' || $('#dcat')) return;
   const anchor = $('#dr'); if (!anchor) return;
   anchor.insertAdjacentHTML('afterend', `<div class="card cs-panel" id="dcat"><div class="cs-h"><b id="cstitle">ยอดขายตามหมวดหมู่</b><span class="muted" id="cslbl"></span></div>
-    <div class="cs-sum" id="cssum"></div><div id="csbars"><div class="skel"><i></i><i></i></div></div></div>`);
+    <div class="cs-kpi" id="cssum"></div><div id="csbars"><div class="skel"><i></i><i></i></div></div></div>`);
 }
 async function csLoad(quiet) {
   csDashPanel(); if (!$('#dcat') || !CS.a) return;
@@ -36,16 +36,23 @@ async function csLoad(quiet) {
 function csDraw() {
   const box = $('#dcat'); if (!box) return;
   const d = CS.data || { total: 0, profit: 0, bills: 0, cats: [] }, tot = num(d.total), pr = canDo('view_profit');
-  $('#cstitle').textContent = `ยอดขายตามหมวดหมู่ (${csRangeName()})`; $('#cslbl').textContent = csLabel();
-  $('#cssum').innerHTML = `<div class="stat"><span>ยอดขาย</span><b>฿${money(tot)}</b></div>${pr ? `<div class="stat"><span>กำไรขั้นต้น</span><b class="${num(d.profit) < 0 ? 'bad' : 'ok'}">฿${money(d.profit)}</b><small>${csPct(num(d.profit), tot)}%</small></div>` : ''}<div class="stat"><span>บิล</span><b>${qtyf(d.bills)}</b></div>`;
-  if (!d.cats.length && !tot) { $('#csbars').innerHTML = '<p class="muted" style="padding:10px 0">ยังไม่มียอดขายในช่วงนี้</p>'; return; }
-  const max = Math.max(...d.cats.map(c => num(c.sales)), 1);
-  $('#csbars').innerHTML = d.cats.map(c => `<button type="button" class="cs-bar ${num(c.sales) ? '' : 'zero'}" data-c="${esc(c.id)}">
-      <span class="cs-nm"><span class="cs-chip" ${csChip(c)}>${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span></span>
-      <span class="cs-tr"><i style="width:${num(c.sales) ? Math.max(2, num(c.sales) / max * 100) : 0}%;background:${esc(c.color || 'var(--brand)')}"></i></span>
-      <span class="cs-v"><b>฿${money(c.sales)}</b><small>${csPct(num(c.sales), tot)}% · ${qtyf(c.qty)} ชิ้น${pr ? ` · กำไร ${money(c.profit)}` : ''}</small></span><span class="cs-go">›</span></button>`).join('')
-    + '<p class="muted cs-tip">แตะหมวดเพื่อดูทุกรายการขาย</p>';
-  $$('.cs-bar', box).forEach(b => b.onclick = () => csDetail(d.cats.find(c => c.id === b.dataset.c)));
+  const sold = d.cats.filter(c => num(c.sales)), none = d.cats.filter(c => !num(c.sales));
+  $('#cstitle').textContent = `ยอดขายตามหมวดหมู่ · ${csRangeName()}`; $('#cslbl').textContent = csLabel();
+  $('#cssum').innerHTML = `<span><small>ยอดขาย</small><b>฿${money(tot)}</b></span><span><small>บิล</small><b>${qtyf(d.bills)}</b></span>${pr ? `<span><small>กำไร</small><b class="${num(d.profit) < 0 ? 'bad' : 'ok'}">฿${money(d.profit)}</b><em>${csPct(num(d.profit), tot)}%</em></span>` : ''}<span><small>หมวดที่ขายได้</small><b>${sold.length}/${d.cats.length}</b></span>`;
+  if (!sold.length) { $('#csbars').innerHTML = '<p class="muted cs-empty">ยังไม่มียอดขายในช่วงนี้</p>'; return; }
+  const max = Math.max(...sold.map(c => num(c.sales)), 1), col = c => esc(c.color || 'var(--brand)');
+  $('#csbars').innerHTML = `
+    <div class="cs-stack" title="สัดส่วนยอดขาย">${sold.map(c => `<i data-c="${esc(c.id)}" style="flex:${num(c.sales)};background:${col(c)}" title="${esc(c.name)} ${csPct(num(c.sales), tot)}%"></i>`).join('')}</div>
+    <div class="cs-rows">${sold.map((c, i) => `<button type="button" class="cs-row" data-c="${esc(c.id)}">
+      <span class="cs-rk">${i + 1}</span>
+      <span class="cs-dot" style="background:${col(c)}"></span>
+      <span class="cs-n">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span>
+      <span class="cs-mb"><i style="width:${Math.max(3, num(c.sales) / max * 100)}%;background:${col(c)}"></i></span>
+      <span class="cs-p">${csPct(num(c.sales), tot)}%</span>
+      <b class="cs-a">฿${money(c.sales)}</b>
+      <span class="cs-x">${qtyf(c.qty)} ชิ้น${pr ? ` · กำไร ${money(c.profit)}` : ''}</span></button>`).join('')}</div>
+    ${none.length ? `<details class="cs-none"><summary>ยังไม่มียอดขาย <b>${none.length}</b> หมวด</summary><div>${none.map(c => `<span class="cs-chip sm" ${csChip(c)}>${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span>`).join('')}</div></details>` : ''}`;
+  $$('[data-c]', $('#csbars')).forEach(b => b.onclick = () => csDetail(d.cats.find(c => c.id === b.dataset.c)));
 }
 async function csDetail(c) {
   if (!c || !CS.a) return;
