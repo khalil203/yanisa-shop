@@ -111,6 +111,9 @@ body{background:linear-gradient(180deg,#eef0fb 0,#f7f8fc 380px,#f3f4fa 100%);col
 @media(max-width:600px){.site-nav{top:6px;gap:3px;margin-bottom:15px;padding:5px;border-radius:13px}.site-nav a{min-height:41px;padding:0 14px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.site-nav a{transition:none}}
 
+
+/* Keep only the current page highlighted; older styles used :first-child. */
+.site-nav a:first-child:not(.active){background:transparent;color:#626781;border-color:transparent;box-shadow:none}
 </style>
 </head>
 <body>
