@@ -36,6 +36,26 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 @media(max-width:390px){.gallery{gap:8px}.menu-card{padding:5px}.actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.hero,.menu-card,.order{animation:rise .55s both}.menu-card:nth-child(2n){animation-delay:.06s}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
 </style>
+
+<style>
+.live-layout{display:block}
+.live-group{margin:0 0 18px}
+.live-group .section{margin:20px 3px 10px}
+.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.live-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.live-card img{width:100%;height:150px;object-fit:cover;display:block;background:var(--soft)}
+.live-info{padding:11px}
+.live-info h3{font:600 14px/1.4 "IBM Plex Sans Thai",sans-serif;margin:0 0 9px;min-height:39px}
+.live-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.live-bottom strong{font:700 14px Prompt,sans-serif;color:var(--brand)}
+.live-card.is-out{opacity:.62}
+.live-card.is-out .live-info:after{content:"หมดชั่วคราว";display:inline-block;margin-top:7px;background:#f3f4f6;color:#6b7280;border-radius:7px;padding:3px 7px;font-size:10px}
+.live-options{font-size:10px;line-height:1.55;color:var(--muted);margin:8px 0 0}
+.live-shop{position:relative;z-index:1;margin-top:8px;font-size:11px;color:#e5e7ff}
+.empty-menu{background:#fff;border:1px solid var(--line);padding:20px;border-radius:14px;color:var(--muted);text-align:center}
+.sync-stamp{font-size:10px;color:#898da1;text-align:center;margin:8px 0}
+@media(max-width:390px){.live-grid{gap:8px}.live-card img{height:125px}.live-info{padding:9px}}
+</style>
 </head>
 <body><main>
 <div class="top"><a class="back" href="./">← กลับหน้าหลัก</a><span class="brand">YANISA FOOD &amp; FRUIT</span></div>
@@ -62,4 +82,76 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 <p class="note">ราคาและเมนูบางรายการอาจเปลี่ยนแปลงตามวัตถุดิบและเมนูประจำวัน กรุณาสอบถามร้านก่อนสั่งซื้อ</p>
 <section class="order"><h2>พร้อมสั่งหรือสอบถามเมนูวันนี้?</h2><p>ติดต่อร้านโดยตรง หรือสั่งอาหารผ่าน LINE MAN ได้สะดวก</p><div class="actions"><a class="btn primary" href="https://lin.ee/N7ta4Wv4" target="_blank" rel="noopener">สั่งซื้อ / สอบถามทาง LINE</a><a class="btn secondary" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN</a></div></section>
 <footer>YANISA FOOD &amp; FRUIT · ญาณิศา ฟู้ดแอนด์ฟรุต</footer>
-</main></body></html>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://oioulxjjeqdxsofhudnl.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_1AzsQmykT4XcxytaIg-vAQ_GtgBBvs-";
+  const SHOP_ID = "a59a59bc-5773-4562-bd07-c00bb643a06d";
+  const FALLBACK = [
+    {id:"legacy-01", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-01.webp", unit:""},
+    {id:"legacy-02", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-02.webp", unit:""},
+    {id:"legacy-03", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-03.webp", unit:""},
+    {id:"legacy-04", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-04.webp", unit:""},
+    {id:"legacy-05", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-05.webp", unit:""},
+    {id:"legacy-06", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-06.webp", unit:""},
+    {id:"legacy-07", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-07.webp", unit:""},
+    {id:"legacy-08", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-08.webp", unit:""},
+    {id:"legacy-09", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-09.webp", unit:""},
+    {id:"legacy-10", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-10.webp", unit:""},
+    {id:"legacy-11", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-11.webp", unit:""}
+  ];
+  const gallery = document.querySelector(".gallery");
+  const section = document.querySelector(".section");
+  const note = document.querySelector(".note");
+  const header = document.querySelector(".hero");
+  if (!gallery || !section) return;
+
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function render(items, cats, shop, synced) {
+    const grouped = cats.map(c => ({...c, items: items.filter(p => p.cat === c.id)}))
+      .filter(c => c.items.length);
+    const categoryHtml = grouped.map(c => `
+      <section class="live-group">
+        <div class="section"><h2>${esc(c.name)}</h2><span>${c.items.length} รายการ</span></div>
+        <div class="live-grid">${c.items.map(p => `
+          <article class="live-card ${p.out ? "is-out" : ""}">
+            ${p.img ? `<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'">` : ""}
+            <div class="live-info">
+              <h3>${esc(p.name)}</h3>
+              <div class="live-bottom"><strong>${Number(p.online || p.price || 0).toLocaleString("th-TH",{maximumFractionDigits:2})} บาท</strong><span>${p.out ? "หมดชั่วคราว" : esc(p.unit || "")}</span></div>
+              ${Array.isArray(p.options) && p.options.length ? `<p class="live-options">${p.options.map(o => esc(o.name)+": "+(o.choices||[]).filter(x=>!x.out).map(x=>esc(x.name)+(Number(x.price)>0?" (+"+Number(x.price).toLocaleString("th-TH")+" บาท)":"")).join(" / ")).join(" · ")}</p>` : ""}
+            </div>
+          </article>`).join("")}</div>
+      </section>`).join("");
+    gallery.innerHTML = categoryHtml || '<p class="empty-menu">ขณะนี้ยังไม่มีรายการที่เปิดขาย กรุณาสอบถามทาง LINE</p>';
+    gallery.classList.add("live-layout");
+    section.innerHTML = '<h2>เมนูจาก POS</h2><span>อัปเดตอัตโนมัติจากรายการที่เปิดขาย</span>';
+    const shopLine = shop ? '<div class="live-shop">'+esc(shop.name)+(shop.branch ? " · "+esc(shop.branch) : "")+'</div>' : "";
+    header.insertAdjacentHTML("beforeend", shopLine);
+    if (note) note.textContent = "เมนู ราคา และสถานะหมดชั่วคราวอ้างอิงจาก POS โดยตรง หากต้องการยืนยันรายการก่อนสั่งซื้อ กรุณาติดต่อทางร้าน";
+    const stamp = synced ? new Date(synced).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}) : "กำลังอัปเดต";
+    const old = document.querySelector(".sync-stamp"); if(old) old.remove();
+    note.insertAdjacentHTML("afterend", '<p class="sync-stamp">อัปเดตจาก POS ล่าสุด: '+esc(stamp)+'</p>');
+  }
+
+  async function load() {
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const {data, error} = await client.rpc("public_menu", {p_shop: SHOP_ID});
+      if (error) throw error;
+      if (!data || !data.shop) throw new Error("ไม่พบข้อมูลเมนูสาธารณะ");
+      render(data.items || [], data.cats || [], data.shop, data.shop.synced);
+    } catch (err) {
+      console.error("YANISA menu sync:", err);
+      section.innerHTML = '<h2>รายการเมนู</h2><span>กำลังใช้เมนูสำรอง</span>';
+      gallery.classList.remove("live-layout");
+    }
+  }
+  load();
+})();
+</script>
+</body></html>
