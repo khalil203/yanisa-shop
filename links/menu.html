@@ -111,45 +111,32 @@ a:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
 </style>
 
 <style>
-/* Navigation: one clear system across desktop and mobile */
-.site-nav{
- position:sticky;top:10px;z-index:60;
- display:flex;align-items:center;justify-content:flex-start;gap:5px;
- width:100%;margin:0 0 20px;padding:7px;
- background:rgba(255,255,255,.96);
- border:1px solid #e2e5f0;border-radius:16px;
- box-shadow:0 7px 22px rgba(23,25,54,.07);
- backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
- overflow-x:auto;scrollbar-width:none;
-}
+
+/* Shared YANISA navigation and responsive design system */
+.site-nav{position:sticky;top:8px;z-index:60;display:flex;align-items:center;gap:5px;width:100%;margin:0 0 20px;padding:7px;background:rgba(255,255,255,.96);border:1px solid #e2e5f0;border-radius:16px;box-shadow:0 7px 22px rgba(23,25,54,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none}
 .site-nav::-webkit-scrollbar{display:none}
-.site-nav a{
- position:relative;display:flex;align-items:center;justify-content:center;
- flex:0 0 auto;min-height:43px;padding:0 18px;
- border:1px solid transparent;border-radius:11px;
- background:transparent;color:#626781;text-decoration:none;
- white-space:nowrap;font-size:12px;font-weight:600;
- transition:background .18s ease,color .18s ease,box-shadow .18s ease;
-}
-.site-nav a:first-child:not(.active){background:transparent;color:#626781;box-shadow:none}
+.site-nav a{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:43px;padding:0 18px;border:1px solid transparent;border-radius:11px;background:transparent;color:#626781;text-decoration:none;white-space:nowrap;font-size:12px;font-weight:600;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
 .site-nav a:hover{background:#f1f2fc;color:#4338ca}
-.site-nav a.active,.site-nav a.active:first-child{
- background:#4338ca;color:#fff;border-color:#4338ca;
- box-shadow:0 4px 11px rgba(67,56,202,.22);
-}
-.site-nav a.active:after,.site-nav a:first-child:not(.active):after{content:none}
+.site-nav a.active{background:#4338ca;color:#fff;border-color:#4338ca;box-shadow:0 4px 11px rgba(67,56,202,.22)}
 .site-nav a:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
-section[id],header[id],div[id],#menu-list,#order{scroll-margin-top:88px}
-@media(max-width:600px){
- .site-nav{top:6px;justify-content:flex-start;gap:3px;margin-bottom:15px;padding:5px;border-radius:13px}
- .site-nav a{min-height:41px;padding:0 14px;font-size:11px}
-}
+main{width:min(100% - 32px,900px);padding:16px 0 42px}
+body{background:linear-gradient(180deg,#eef0fb 0,#f7f8fc 380px,#f3f4fa 100%);color:#17182a}
+.hero{background:#fff;color:#17182a;border:1px solid #e2e5f3;border-radius:24px;padding:34px 28px;box-shadow:0 12px 34px rgba(35,39,94,.08)}
+.hero:after{border-color:#4338ca18;box-shadow:0 0 0 20px #4338ca08,0 0 0 42px #4338ca05}
+.kicker{color:#4338ca}
+.hero p{color:#70758a;line-height:1.9}
+.price{background:#eef2ff;border:1px solid #dfe3ff;color:#4338ca}
+.price b{color:#4338ca}
+.section h2{color:#17182a}
+.top{margin:0 2px 14px}
+.brand{color:#4338ca;letter-spacing:1px}
+@media(max-width:600px){.site-nav{top:6px;gap:3px;margin-bottom:15px;padding:5px;border-radius:13px}.site-nav a{min-height:41px;padding:0 14px;font-size:11px}.hero{padding:26px 19px}}
 @media(prefers-reduced-motion:reduce){.site-nav a{transition:none}}
 </style>
 </head>
 <body><main>
-<nav class="site-nav" aria-label="เมนูหลัก"><a href="./">หน้าแรก</a><a class="active" aria-current="page" href="#menu-list">เมนูอาหาร</a><a href="#order">สั่งซื้อ</a><a href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">นำทางไปร้าน</a></nav>
-<div class="top"><a class="back" href="./">← กลับหน้าหลัก</a><span class="brand">YANISA FOOD &amp; FRUIT</span></div>
+<nav class="site-nav" aria-label="เมนูหลัก"><a href="./">หน้าแรก</a><a class="active" aria-current="page" href="#menu-list">เมนูอาหาร</a><a href="./#social">โซเชียล</a><a href="./#contact">ติดต่อร้าน</a><a href="./#location">แผนที่</a></nav>
+<div class="top"><span class="brand">YANISA FOOD &amp; FRUIT · เมนูอาหาร</span></div>
 <header class="hero">
 <div class="kicker">เมนูของทางร้าน</div>
 <h1>เลือกความอร่อยในแบบคุณ</h1>
