@@ -253,6 +253,33 @@ body{background:radial-gradient(ellipse at 8% 0%,#e2eee0 0,transparent 34%),line
 @media(max-width:520px){.yanisa-links-button{font-size:0;width:39px;padding:0;justify-content:center}.yanisa-links-button:before{content:"↗";font-size:18px}}
 
 </style>
+<style>
+/* POS-matched public-site refinement */
+:root{--g:#4338ca;--g2:#4f46e5;--gs:#eef2ff;--ink:#11152d;--mut:#69708b;--bg:#f3f4fa;--card:#fff;--line:#e5e7f0;--sh:0 8px 28px rgba(16,20,60,.08)}
+body{background:radial-gradient(ellipse at 8% 0%,#e7e9ff 0,transparent 34%),linear-gradient(180deg,#f6f7fc 0%,#f3f4fa 100%);color:var(--ink)}
+header.top{background:rgba(255,255,255,.9);border-bottom-color:rgba(67,56,202,.12)}
+.mainnav{background:rgba(14,16,36,.97)}
+.mainnav a{color:#c9cdee}.mainnav a:hover{background:#ffffff16;color:#fff}
+.btn,.cartbtn,.add{background:linear-gradient(135deg,#4338ca,#4f46e5)}
+.btn.ghost{background:#fff;color:#4338ca;box-shadow:inset 0 0 0 1.5px #c7c9f2}
+.price,.section-kicker{color:#4338ca}
+.chip.on,.steps div:before{background:#4338ca}
+footer{background:#0e1024;color:#c9cdee}
+.yanisa-menu-contact{background:linear-gradient(135deg,#4338ca,#25205f)}
+.map-section{padding-top:18px}
+.map-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px;align-items:stretch}
+.map-copy-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,4vw,38px);border:1px solid #e4e5f3;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f0f0ff 100%);box-shadow:var(--sh)}
+.map-copy-card h2{font-size:clamp(23px,3vw,32px);color:#171936;margin:7px 0}
+.map-copy-card p{color:var(--mut);line-height:1.8;margin:0 0 18px}
+.map-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#4338ca}
+.map-actions{display:flex;flex-wrap:wrap;gap:9px}
+.map-frame{min-height:330px;border:1px solid #e1e3f2;border-radius:22px;overflow:hidden;background:#e9eaf5;box-shadow:var(--sh)}
+.map-frame iframe{display:block;width:100%;height:100%;min-height:330px;border:0}
+.map-hint{font-size:12px;color:var(--mut);margin-top:12px}
+@media(max-width:760px){.map-layout{grid-template-columns:1fr}.map-frame,.map-frame iframe{min-height:290px}}
+@media(prefers-reduced-motion:no-preference){.item,.box,.service-card,.social-card,.feat{transition:transform .24s,box-shadow .24s}.item:hover,.service-card:hover,.social-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,20,60,.12)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -262,7 +289,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e2eee0 0,transparent 34%),line
   <button class="cartbtn" id="cartTop" aria-label="cart">🧺 <i id="cnt">0</i></button>
 </header>
 <nav class="mainnav" aria-label="Yanisa homepage navigation"><div class="wrap">
-<a href="#">หน้าแรก · Home</a><a href="#menu">เมนูอาหาร · Food</a><a href="#fruit">ผลไม้ · Fruit</a><a href="#catering">จัดเลี้ยง · Catering</a><a href="#social">โซเชียล · Social</a><a href="#track">ติดตามออเดอร์ · Track</a>
+<a href="#">หน้าแรก · Home</a><a href="#menu">เมนูอาหาร · Food</a><a href="#fruit">ผลไม้ · Fruit</a><a href="#catering">จัดเลี้ยง · Catering</a><a href="#social">โซเชียล · Social</a><a href="#location">แผนที่ · Map</a><a href="#track">ติดตามออเดอร์ · Track</a>
 </div></nav>
 
 <main>
@@ -328,7 +355,10 @@ body{background:radial-gradient(ellipse at 8% 0%,#e2eee0 0,transparent 34%),line
   </div>
 </div></section>
 
-<section id="track"><div class="wrap"><div class="box" style="max-width:560px">
+<section id="location" class="map-section"><div class="wrap">
+  <div class="sh"><div><div class="section-kicker">FIND OUR SHOP</div><h2>แผนที่ร้านและการเดินทาง</h2><p>ดูตำแหน่งร้านและวางเส้นทางก่อนแวะมาเยี่ยมเรา</p></div></div>
+  <div class="map-layout"><div class="map-copy-card"><div class="map-eyebrow">YANISA FOOD &amp; FRUIT · STORE LOCATION</div><h2>แวะมาหาเราได้ที่ร้าน</h2><p>แตะเปิดแผนที่เพื่อดูตำแหน่งร้านและนำทางด้วย Google Maps</p><div class="map-actions"><a class="btn" href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">เปิดเส้นทาง Google Maps ↗</a><a class="btn ghost" href="/links/">ช่องทางทั้งหมด</a></div><div class="map-hint">แผนที่สามารถเลื่อนและซูมได้ · Interactive map</div></div><div class="map-frame"><iframe title="แผนที่ร้าน YANISA FOOD &amp; FRUIT" src="https://www.google.com/maps?q=YANISA%20FOOD%20%26%20FRUIT%20Pathum%20Thani&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
+</div></section><section id="track"><div class="wrap"><div class="box" style="max-width:560px">
   <h3 data-t="trackH">🔎 เช็กสถานะออเดอร์</h3>
   <p data-t="trackP">ใส่รหัสออเดอร์และเบอร์โทรที่ใช้สั่ง</p>
   <form id="trackF" class="row2"><input style="border:1.5px solid var(--line);border-radius:12px;padding:11px 12px" name="code" placeholder="Y1A2B3" autocapitalize="characters" required>
