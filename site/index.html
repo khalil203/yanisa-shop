@@ -252,6 +252,39 @@ body{background:radial-gradient(ellipse at 8% 0%,#e2eee0 0,transparent 34%),line
 .yanisa-links-button:hover{transform:translateY(-2px);background:#e2eee0;box-shadow:0 7px 18px #245b4520}
 @media(max-width:520px){.yanisa-links-button{font-size:0;width:39px;padding:0;justify-content:center}.yanisa-links-button:before{content:"↗";font-size:18px}}
 
+
+/* Branded social icons */
+.social-brand-grid .social-card{position:relative;min-height:228px;align-items:flex-start;overflow:hidden}
+.social-brand-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#f0f1fa;color:#4338ca;box-shadow:inset 0 0 0 1px #e5e7f5}
+.social-brand-icon svg{width:29px;height:29px;display:block}
+.social-facebook .social-brand-icon{background:#eaf2ff;color:#1877f2}
+.social-instagram .social-brand-icon{background:linear-gradient(145deg,#fff0f5,#f1eaff);color:#c13584}
+.social-tiktok .social-brand-icon{background:#111;color:#fff}
+.social-line .social-brand-icon{background:#e8faef;color:#06c755}
+.social-lineman .social-brand-icon{background:#e8faef;color:#00a94f}
+.social-brand-grid .social-card h3{font-size:18px}
+.social-brand-grid .social-card p{min-height:44px}
+.map-layout-3d{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.map-copy-card{position:relative;overflow:hidden}
+.map-copy-card:after{content:"";position:absolute;width:210px;height:210px;right:-115px;bottom:-125px;border:1px solid #4338ca20;border-radius:50%;box-shadow:0 0 0 22px #4338ca08,0 0 0 44px #4338ca06;pointer-events:none}
+.map-pin-status{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 18px;border:1px solid #dedff8;border-radius:14px;background:#f6f6ff;width:100%}
+.map-pin-status b,.map-pin-status small{display:block}.map-pin-status b{font-size:13px;color:#26235f}.map-pin-status small{font-size:11px;color:#737895;margin-top:2px}
+.map-pulse{width:12px;height:12px;flex:none;border-radius:50%;background:#4338ca;box-shadow:0 0 0 6px #4338ca18;animation:mapPulse 1.8s infinite}
+@keyframes mapPulse{50%{box-shadow:0 0 0 11px #4338ca05}}
+.map-visual{min-width:0;padding:13px;border-radius:23px;background:linear-gradient(145deg,#151936,#292d59);box-shadow:0 22px 55px #11152d25;overflow:hidden}
+.map-toolbar,.map-legend{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d9dcf6;font:700 10px Prompt,sans-serif;letter-spacing:.7px}
+.map-toolbar{padding:4px 3px 13px}.map-toolbar>span{display:flex;align-items:center;gap:8px}
+.map-toolbar>span i{width:7px;height:7px;border-radius:50%;background:#7ee2ad;box-shadow:0 0 0 4px #7ee2ad22}
+.map-toolbar button{border:1px solid #ffffff25;border-radius:9px;background:#ffffff12;color:#fff;padding:7px 10px;font:700 9px Prompt,sans-serif;letter-spacing:.6px;cursor:pointer;margin-left:5px}
+.map-toolbar button[aria-pressed=true]{background:#4f46e5;border-color:#817af4}
+.map-perspective{perspective:1100px;padding:0 4px 12px;transition:transform .4s}
+.map-frame-3d{height:360px;min-height:360px;border:5px solid #ffffff18;border-radius:15px;overflow:hidden;background:#dfe5df;transform:rotateX(0) rotateZ(0);transform-origin:center center;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s;box-shadow:0 12px 24px #05071955}
+.map-frame-3d iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.map-perspective.is-3d .map-frame-3d{transform:rotateX(13deg) rotateZ(-1deg) scale(.96);box-shadow:0 28px 38px #05071988}
+.map-legend{padding:3px 4px 2px;font:500 10px "IBM Plex Sans Thai",sans-serif;letter-spacing:0;color:#c7cbea;flex-wrap:wrap}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8d92ff;margin-right:6px}
+@media(max-width:760px){.map-layout-3d{grid-template-columns:1fr}.map-frame-3d,.map-frame-3d iframe{height:310px;min-height:310px}.map-toolbar,.map-legend{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.map-pulse{animation:none}.map-frame-3d{transition:none}}
 </style>
 <style>
 /* POS-matched public-site refinement */
@@ -348,19 +381,35 @@ footer{background:#0e1024;color:#c9cdee}
 
 <section id="social"><div class="wrap">
   <div class="sh"><div><div class="section-kicker">FOLLOW YANISA</div><h2>ติดตามญาณิศาได้ทุกช่องทาง</h2><p>ข่าวสาร เมนูใหม่ และโปรโมชันจากร้าน · Follow our latest menus, updates and offers.</p></div></div>
-  <div class="social-grid">
-    <article class="social-card"><h3>📘 Facebook</h3><p>ข่าวสารร้าน เมนูประจำวัน และประกาศต่าง ๆ</p><a class="btn sm fb" href="https://www.facebook.com/share/14yi2gA4YES/" target="_blank" rel="noopener">ติดตาม Facebook</a></article>
-    <article class="social-card"><h3>📸 Instagram</h3><p>ภาพอาหาร ผลไม้ และบรรยากาศของญาณิศา</p><a class="btn sm" href="https://www.instagram.com/yanisafoodandfruit/" target="_blank" rel="noopener">Follow Instagram</a></article>
-    <article class="social-card"><h3>🎵 TikTok</h3><p>คลิปเมนู อาหารสดใหม่ และเรื่องราวจากร้าน</p><a class="btn sm" href="https://www.tiktok.com/@yansiafoodandfruit" target="_blank" rel="noopener">Follow TikTok</a></article>
-    <article class="social-card"><h3>💬 LINE Official</h3><p>สอบถามเมนูประจำวัน สั่งล่วงหน้า และติดต่อร้านโดยตรง</p><a class="btn sm" href="https://lin.ee/nMMyH6F" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a></article>
-    <article class="social-card"><h3>🛵 LINE MAN</h3><p>สั่งอาหารออนไลน์และเลือกบริการจัดส่ง</p><a class="btn sm lm" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN</a></article>
+  <div class="social-grid social-brand-grid">
+    <article class="social-card social-facebook"><div class="social-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14A23 23 0 0 0 14.3 3c-2.5 0-4.2 1.53-4.2 4.34V9.6H7.3v3.2h2.8V21z"/></svg></div><h3>Facebook</h3><p>ข่าวสารร้าน เมนูประจำวัน และประกาศต่าง ๆ</p><a class="btn sm fb" href="https://www.facebook.com/share/14yi2gA4YES/" target="_blank" rel="noopener">ติดตาม Facebook ↗</a></article>
+    <article class="social-card social-instagram"><div class="social-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.7" cy="6.5" r="1.35" fill="currentColor"/></svg></div><h3>Instagram</h3><p>ภาพอาหาร ผลไม้ และบรรยากาศของญาณิศา</p><a class="btn sm" href="https://www.instagram.com/yanisafoodandfruit/" target="_blank" rel="noopener">Follow Instagram ↗</a></article>
+    <article class="social-card social-tiktok"><div class="social-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 8.2a7.1 7.1 0 0 1-4.3-1.45v8.1a5.55 5.55 0 1 1-4.8-5.5v3.1a2.48 2.48 0 1 0 1.75 2.38V2.8h3.05c.18 2.25 1.55 3.75 4.3 4.1z"/></svg></div><h3>TikTok</h3><p>คลิปเมนู อาหารสดใหม่ และเรื่องราวจากร้าน</p><a class="btn sm" href="https://www.tiktok.com/@yansiafoodandfruit" target="_blank" rel="noopener">Follow TikTok ↗</a></article>
+    <article class="social-card social-line"><div class="social-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.8 3 2.5 6.35 2.5 10.48c0 3.7 3.3 6.8 7.75 7.4.3.07.7.22.8.5l.1 1.4c.04.4.3.55.65.37 2.8-1.5 7.7-4.35 9.1-7.55.42-.9.6-1.5.6-2.12C21.5 6.35 17.2 3 12 3z"/></svg></div><h3>LINE Official</h3><p>สอบถามเมนูประจำวัน สั่งล่วงหน้า และติดต่อร้านโดยตรง</p><a class="btn sm" href="https://lin.ee/nMMyH6F" target="_blank" rel="noopener">เพิ่มเพื่อน LINE ↗</a></article>
+    <article class="social-card social-lineman"><div class="social-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.95-1.55L21 9H7"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/><path d="M12 3.2 9.8 7h4.4z" fill="currentColor"/></svg></div><h3>LINE MAN</h3><p>สั่งอาหารออนไลน์และเลือกบริการจัดส่ง</p><a class="btn sm lm" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN ↗</a></article>
   </div>
 </div></section>
 
 <section id="location" class="map-section"><div class="wrap">
-  <div class="sh"><div><div class="section-kicker">FIND OUR SHOP</div><h2>แผนที่ร้านและการเดินทาง</h2><p>ดูตำแหน่งร้านและวางเส้นทางก่อนแวะมาเยี่ยมเรา</p></div></div>
-  <div class="map-layout"><div class="map-copy-card"><div class="map-eyebrow">YANISA FOOD &amp; FRUIT · STORE LOCATION</div><h2>แวะมาหาเราได้ที่ร้าน</h2><p>แตะเปิดแผนที่เพื่อดูตำแหน่งร้านและนำทางด้วย Google Maps</p><div class="map-actions"><a class="btn" href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">เปิดเส้นทาง Google Maps ↗</a><a class="btn ghost" href="https://lin.ee/nMMyH6F" target="_blank" rel="noopener">ติดต่อทาง LINE ↗</a></div><div class="map-hint">แผนที่สามารถเลื่อนและซูมได้ · Interactive map</div></div><div class="map-frame"><iframe title="แผนที่ร้าน YANISA FOOD &amp; FRUIT" src="https://www.google.com/maps?q=YANISA%20FOOD%20%26%20FRUIT%20Pathum%20Thani&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
-</div></section><section id="track"><div class="wrap"><div class="box" style="max-width:560px">
+  <div class="sh"><div><div class="section-kicker">FIND OUR SHOP</div><h2>แผนที่ร้านแบบ 3D Interactive</h2><p>สำรวจพื้นที่รอบร้านด้วยแผนที่แบบเลื่อนและซูม พร้อมเปิดหมุดร้านจริงเพื่อเริ่มนำทาง</p></div></div>
+  <div class="map-layout map-layout-3d">
+    <div class="map-copy-card">
+      <div class="map-eyebrow">YANISA FOOD &amp; FRUIT · STORE LOCATION</div>
+      <h2>แล้วพบกันที่ญาณิศา</h2>
+      <p>แผนที่ด้านข้างเป็นภาพพื้นที่โดยรอบ ส่วนตำแหน่งร้านที่แน่นอนให้เปิดจากหมุด Google Maps ที่ร้านแชร์ไว้ เพื่อไม่แสดงพิกัดคลาดเคลื่อน</p>
+      <div class="map-pin-status"><span class="map-pulse"></span><span><b>Official shop pin</b><small>เปิดหมุดร้านจริงจาก Google Maps</small></span></div>
+      <div class="map-actions"><a class="btn" href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">เปิดหมุดร้านและนำทาง ↗</a><a class="btn ghost" href="https://lin.ee/nMMyH6F" target="_blank" rel="noopener">ติดต่อทาง LINE ↗</a></div>
+      <div class="map-hint">ลากเพื่อเลื่อน · ใช้ปุ่ม + / − เพื่อซูม · แตะปุ่ม 3D เพื่อปรับมุมมอง</div>
+    </div>
+    <div class="map-visual">
+      <div class="map-toolbar"><span><i></i> AREA EXPLORER · PATHUM THANI</span><div><button type="button" id="mapTilt" aria-pressed="false">3D VIEW</button><button type="button" id="mapReset">RESET</button></div></div>
+      <div class="map-perspective" id="mapPerspective"><div class="map-frame map-frame-3d"><iframe title="แผนที่พื้นที่ลาดหลุมแก้ว ปทุมธานี" src="https://www.openstreetmap.org/export/embed.html?bbox=100.35%2C14.02%2C100.45%2C14.08&amp;layer=mapnik" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div></div>
+      <div class="map-legend"><span><b class="legend-dot"></b> พื้นที่โดยรอบ · Area view</span><span>ตำแหน่งร้านจริง: เปิดหมุด Google Maps</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="track"><div class="wrap"><div class="box" style="max-width:560px">
   <h3 data-t="trackH">🔎 เช็กสถานะออเดอร์</h3>
   <p data-t="trackP">ใส่รหัสออเดอร์และเบอร์โทรที่ใช้สั่ง</p>
   <form id="trackF" class="row2"><input style="border:1.5px solid var(--line);border-radius:12px;padding:11px 12px" name="code" placeholder="Y1A2B3" autocapitalize="characters" required>
@@ -531,6 +580,12 @@ const u=new URLSearchParams(location.search);if(u.get('order')&&u.get('phone'))t
 const shut=()=>{document.body.classList.remove('yanisa-menu-open');backdrop.setAttribute('aria-hidden','true');open.setAttribute('aria-expanded','false')};
 open.addEventListener('click',()=>{document.body.classList.add('yanisa-menu-open');backdrop.setAttribute('aria-hidden','false');open.setAttribute('aria-expanded','true')});
 close&&close.addEventListener('click',shut);backdrop.addEventListener('click',shut);panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',shut));document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+})();
+</script>
+<script>
+(()=>{const stage=document.getElementById('mapPerspective'),tilt=document.getElementById('mapTilt'),reset=document.getElementById('mapReset');if(!stage||!tilt||!reset)return;
+tilt.addEventListener('click',()=>{const on=!stage.classList.contains('is-3d');stage.classList.toggle('is-3d',on);tilt.setAttribute('aria-pressed',String(on));tilt.textContent=on?'2D VIEW':'3D VIEW'});
+reset.addEventListener('click',()=>{stage.classList.remove('is-3d');tilt.setAttribute('aria-pressed','false');tilt.textContent='3D VIEW'});
 })();
 </script>
 </body>
