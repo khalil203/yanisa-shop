@@ -38,6 +38,14 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 </style>
 
 <style>
+
+.site-nav{position:sticky;top:0;z-index:50;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 14px;padding:9px 2px;background:#f3f4faed;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:0 0 auto;text-decoration:none;color:#555b78;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700;white-space:nowrap}
+.site-nav a.active,.site-nav a:first-child{background:var(--brand);color:#fff;border-color:var(--brand)}
+.site-nav a:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+#menu-list,#order{scroll-margin-top:76px}
+
 .live-layout{display:block}
 .live-group{margin:0 0 18px}
 .live-group .section{margin:20px 3px 10px}
@@ -58,6 +66,7 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 </style>
 </head>
 <body><main>
+<nav class="site-nav" aria-label="เมนูนำทาง"><a href="./">หน้าแรก</a><a class="active" href="#menu-list">เมนูอาหาร</a><a href="#order">สั่งซื้อ</a><a href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">นำทางไปร้าน</a></nav>
 <div class="top"><a class="back" href="./">← กลับหน้าหลัก</a><span class="brand">YANISA FOOD &amp; FRUIT</span></div>
 <header class="hero">
 <div class="kicker">เมนูของทางร้าน</div>
@@ -65,7 +74,7 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 <p>รวมรายการเมนูจากร้านญาณิศา ฟู้ดแอนด์ฟรุต<br>สอบถามเมนูประจำวันที่พร้อมจำหน่ายและสั่งล่วงหน้าได้ทาง LINE</p>
 <div class="price-row"><span class="price"><b>25.-</b> ข้าวราดแกง</span><span class="price"><b>30.-</b> ข้าวผัด</span></div>
 </header>
-<div class="section"><h2>รายการเมนู</h2><span>แตะภาพเพื่อขยายดูรายละเอียด</span></div>
+<div class="section" id="menu-list"><h2>รายการเมนู</h2><span>แตะภาพเพื่อขยายดูรายละเอียด</span></div>
 <div class="gallery">
 <figure class="menu-card"><a href="../brand/menu/yanisa-01.webp" target="_blank" rel="noopener"><img loading="eager" src="../brand/menu/yanisa-01.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 1"></a></figure>
 <figure class="menu-card"><a href="../brand/menu/yanisa-02.webp" target="_blank" rel="noopener"><img loading="eager" src="../brand/menu/yanisa-02.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 2"></a></figure>
@@ -80,7 +89,7 @@ footer{text-align:center;color:#9699a9;font-size:10px;padding:22px 0 0}
 <figure class="menu-card"><a href="../brand/menu/yanisa-11.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-11.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 11"></a></figure>
 </div>
 <p class="note">ราคาและเมนูบางรายการอาจเปลี่ยนแปลงตามวัตถุดิบและเมนูประจำวัน กรุณาสอบถามร้านก่อนสั่งซื้อ</p>
-<section class="order"><h2>พร้อมสั่งหรือสอบถามเมนูวันนี้?</h2><p>ติดต่อร้านโดยตรง หรือสั่งอาหารผ่าน LINE MAN ได้สะดวก</p><div class="actions"><a class="btn primary" href="https://lin.ee/N7ta4Wv4" target="_blank" rel="noopener">สั่งซื้อ / สอบถามทาง LINE</a><a class="btn secondary" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN</a></div></section>
+<section class="order" id="order"><h2>พร้อมสั่งหรือสอบถามเมนูวันนี้?</h2><p>ติดต่อร้านโดยตรง หรือสั่งอาหารผ่าน LINE MAN ได้สะดวก</p><div class="actions"><a class="btn primary" href="https://lin.ee/N7ta4Wv4" target="_blank" rel="noopener">สั่งซื้อ / สอบถามทาง LINE</a><a class="btn secondary" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN</a></div></section>
 <footer>YANISA FOOD &amp; FRUIT · ญาณิศา ฟู้ดแอนด์ฟรุต</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
