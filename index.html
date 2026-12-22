@@ -13,6 +13,48 @@
 .social-card .btn{width:100%}
 .section-kicker{color:var(--g);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
 @media(max-width:650px){.service-grid,.social-grid{grid-template-columns:1fr}.mainnav{top:62px}.service-card,.social-card{padding:16px}}
+
+/* YANISA premium brand refresh — preserves the ordering and POS logic */
+:root{
+ --g:#245b45;--g2:#174634;--gs:#eaf3ed;--wood:#d9a441;--wood2:#fbf2df;
+ --ink:#17251e;--mut:#66746b;--bg:#f7f7f1;--card:#fffefa;--line:#e5e8dc;
+ --bad:#bd5147;--r:20px;--sh:0 2px 5px rgba(26,54,39,.035),0 14px 34px rgba(26,54,39,.075)
+}
+body{background:var(--bg);color:var(--ink)}
+a{color:var(--g)}
+header.top{background:rgba(250,250,245,.94);border-bottom-color:#e4e8de}
+.brand b{color:#1c382a}
+.brand small{color:#718075}
+.mainnav{background:rgba(247,247,241,.96);border-bottom-color:var(--line)}
+.mainnav a{background:#fffefa;color:#34483b;border-color:#e4e8de}
+.mainnav a:hover{border-color:#9bb9a4;color:var(--g)}
+.hero{background:radial-gradient(100% 110% at 90% 8%,#e4eddf 0,transparent 58%),linear-gradient(180deg,#f0f4e9,var(--bg));padding-top:38px;padding-bottom:28px}
+.hero h1{color:var(--g);letter-spacing:-.025em}
+.hero h1 span{color:#33483b}
+.hero .logo{box-shadow:0 20px 55px rgba(36,91,69,.16);border:8px solid rgba(255,255,255,.68)}
+.tag{background:#f8edcf;color:#80601d}
+.btn,.cartbtn,.add{background:linear-gradient(135deg,#2d7657,#1c563f)}
+.btn.ghost{background:#fffefa;color:var(--g);box-shadow:inset 0 0 0 1.5px #9bb9a4}
+.btn.lm{background:#06a95a}
+.cartbtn i{color:var(--g)}
+.chips{background:var(--bg)}
+.chip{border-color:var(--line);color:#405347}
+.chip.on{background:var(--g);border-color:var(--g)}
+.feat,.item,.box,.steps div{border-color:var(--line);background:var(--card)}
+.item{box-shadow:var(--sh);border:1px solid #e8eadf}
+.item .ph{background-color:#edf2e9}
+.price{color:var(--g)}
+.note{background:#fbf2df;color:#74551b}
+.steps div:before{background:var(--g)}
+footer{background:#173b2d;color:#d6e5d9}
+footer a{color:#fff}
+.floatcart{box-shadow:0 12px 32px rgba(36,91,69,.28)}
+.toast{background:#1b3025}
+.service-card,.social-card{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.section-kicker{color:var(--g)}
+@media(max-width:820px){.hero{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
 </style> </head> <body> <header class="top"><div class="wrap"> <a class="brand" href="#"><img src="brand/yanisa-logo-192.png" alt="" width="42" height="42"><div><b data-t="brand">ญาณิศา ฟู้ดแอนด์ฟรุต</b><small>YANISA FOOD &amp; FRUIT</small></div></a> <div class="sp"></div> <button class="lang" id="lang" aria-label="Language">EN</button> <button class="cartbtn" id="cartTop" aria-label="cart">🧺 <i id="cnt">0</i></button> </header>
 <nav class="mainnav" aria-label="Yanisa homepage navigation"><div class="wrap">
 <a href="#">หน้าแรก · Home</a><a href="#menu">เมนูอาหาร · Food</a><a href="#fruit">ผลไม้ · Fruit</a><a href="#catering">จัดเลี้ยง · Catering</a><a href="#social">โซเชียล · Social</a><a href="#track">ติดตามออเดอร์ · Track</a>
