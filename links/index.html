@@ -114,11 +114,59 @@ body{background:linear-gradient(180deg,#eef0fb 0,#f7f8fc 380px,#f3f4fa 100%);col
 
 /* Keep only the current page highlighted; older styles used :first-child. */
 .site-nav a:first-child:not(.active){background:transparent;color:#626781;border-color:transparent;box-shadow:none}
+
+/* Integrated digital menu — shared YANISA POS design */
+.menu-intro{margin:30px 0 14px;padding:24px 22px;border:1px solid #e2e5f3;border-radius:22px;background:linear-gradient(135deg,#171936 0%,#302b78 62%,#4338ca 100%);color:#fff;box-shadow:0 12px 28px rgba(23,25,54,.12);position:relative;overflow:hidden}
+.menu-intro:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 20px #ffffff0d,0 0 0 42px #ffffff08;pointer-events:none}
+.menu-intro .kicker{color:#c9ccf5}
+.menu-intro h2{font:700 clamp(22px,5vw,30px)/1.25 Prompt,"IBM Plex Sans Thai",sans-serif;margin:7px 0 5px;position:relative;z-index:1}
+.menu-intro p{font-size:12px;line-height:1.8;color:#e0e2ff;margin:0;max-width:580px;position:relative;z-index:1}
+.price-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;position:relative;z-index:1}
+.price{background:#ffffff1c;border:1px solid #ffffff35;border-radius:12px;padding:8px 12px;font-size:12px;color:#fff}
+.price b{font:700 18px Prompt,sans-serif;margin-right:3px}
+.menu-section{margin:22px 0 0;scroll-margin-top:88px}
+.menu-section-head{display:flex;align-items:end;justify-content:space-between;margin:0 3px 12px;gap:10px}
+.menu-section-head h2{font:600 18px Prompt,"IBM Plex Sans Thai",sans-serif;margin:0;color:var(--ink)}
+.menu-section-head span{font-size:11px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-card{margin:0;background:#fff;padding:8px;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 20px rgba(22,26,65,.055);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.menu-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(22,26,65,.1)}
+.menu-card img{width:100%;height:auto;display:block;border-radius:11px;background:var(--brandsoft)}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin:14px 3px 0}
+.order{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.order h2{font:600 19px Prompt,"IBM Plex Sans Thai",sans-serif;margin:0 0 5px}
+.order p{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:49px;padding:10px 12px;border-radius:13px;text-decoration:none;text-align:center;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px #4338ca20}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.btn.secondary{background:var(--brandsoft);color:var(--brand);border:1px solid #dfe3ff}
+.live-layout{display:block}
+.live-group{margin:0 0 18px}
+.live-group .menu-section-head{margin:20px 3px 10px}
+.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.live-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 6px 20px rgba(22,26,65,.055);min-width:0;transition:transform .2s,box-shadow .2s}
+.live-card:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(22,26,65,.1)}
+.live-card img{width:100%;height:175px;object-fit:cover;display:block;background:var(--brandsoft)}
+.live-info{padding:13px}
+.live-info h3{font:600 14px/1.4 "IBM Plex Sans Thai",sans-serif;margin:0 0 9px;min-height:39px}
+.live-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.live-bottom strong{font:700 15px Prompt,sans-serif;color:var(--brand)}
+.live-card.is-out{opacity:.62}
+.live-card.is-out .live-info:after{content:"หมดชั่วคราว";display:inline-block;margin-top:7px;background:#f3f4f6;color:#6b7280;border-radius:7px;padding:3px 7px;font-size:10px}
+.live-options{font-size:10px;line-height:1.55;color:var(--muted);margin:8px 0 0}
+.live-shop{position:relative;z-index:1;margin-top:8px;font-size:11px;color:#e5e7ff}
+.empty-menu{background:#fff;border:1px solid var(--line);padding:20px;border-radius:16px;color:var(--muted);text-align:center}
+.sync-stamp{font-size:10px;color:#898da1;text-align:center;margin:8px 0}
+#menu-list,#order{scroll-margin-top:88px}
+@media(max-width:560px){.menu-intro{padding:22px 17px}.gallery{gap:9px}.menu-card{padding:5px}.live-grid{gap:9px}.live-card img{height:140px}.live-info{padding:10px}.actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.menu-card,.live-card,.btn{transition:none}}
+
 </style>
 </head>
 <body>
 <main>
-<nav class="site-nav" aria-label="เมนูหลัก"><a class="active" aria-current="page" href="#home">หน้าแรก</a><a href="menu.html">เมนูอาหาร</a><a href="#social">โซเชียล</a><a href="#contact">ติดต่อร้าน</a><a href="#location">แผนที่</a></nav>
+<nav class="site-nav" aria-label="เมนูหลัก"><a class="active" aria-current="page" href="#home">หน้าแรก</a><a href="#menu-list">เมนูอาหาร</a><a href="#social">โซเชียล</a><a href="#contact">ติดต่อร้าน</a><a href="#location">แผนที่</a></nav>
 <div class="topline"><span>YANISA · ช่องทางอย่างเป็นทางการ</span><span class="status"><i class="dot"></i> เชื่อมต่อกับเรา</span></div>
 <header class="hero" id="home">
 <div class="logo-wrap"><img src="../brand/yanisa-logo.webp" alt="ตราสัญลักษณ์ร้านญาณิศา ฟู้ดแอนด์ฟรุต"></div>
@@ -128,8 +176,30 @@ body{background:linear-gradient(180deg,#eef0fb 0,#f7f8fc 380px,#f3f4fa 100%);col
 <p class="tagline">อาหารสดใหม่ · ข้าวราดแกง · ผลไม้สด · บริการจัดเลี้ยง<br>ความอร่อยและความสดใหม่ ที่ใส่ใจในทุกวัน</p>
 <div class="hero-rule"></div>
 </header>
-<div class="section-head" id="menu"><h2>เมนูอาหารของเรา</h2><span>ดูรายการอาหาร</span></div>
-<a class="link" href="./menu.html"><span class="icon" style="background:linear-gradient(145deg,var(--brand2),var(--brand));font-size:22px" aria-hidden="true">☷</span><span class="details"><span class="name">ดูเมนูอาหารทั้งหมด</span><span class="sub">ชมรายการเมนูและสอบถามอาหารประจำวัน</span></span><span class="arrow">›</span></a>
+<section class="menu-section" id="menu-list" aria-label="เมนูอาหาร">
+<header class="menu-intro">
+<div class="kicker">เมนูของทางร้าน</div>
+<h2>เลือกความอร่อยในแบบคุณ</h2>
+<p>รวมรายการเมนูจากร้านญาณิศา ฟู้ดแอนด์ฟรุต สอบถามเมนูประจำวันที่พร้อมจำหน่ายและสั่งล่วงหน้าได้ทาง LINE</p>
+<div class="price-row"><span class="price"><b>25.-</b> ข้าวราดแกง</span><span class="price"><b>30.-</b> ข้าวผัด</span></div>
+</header>
+<div class="menu-section-head"><h2>รายการเมนู</h2><span>แตะภาพเพื่อขยายดูรายละเอียด</span></div>
+<div class="gallery">
+<figure class="menu-card"><a href="../brand/menu/yanisa-01.webp" target="_blank" rel="noopener"><img loading="eager" src="../brand/menu/yanisa-01.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 1"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-02.webp" target="_blank" rel="noopener"><img loading="eager" src="../brand/menu/yanisa-02.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 2"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-03.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-03.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 3"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-04.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-04.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 4"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-05.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-05.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 5"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-06.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-06.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 6"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-07.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-07.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 7"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-08.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-08.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 8"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-09.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-09.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 9"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-10.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-10.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 10"></a></figure>
+<figure class="menu-card"><a href="../brand/menu/yanisa-11.webp" target="_blank" rel="noopener"><img loading="lazy" src="../brand/menu/yanisa-11.webp" alt="ภาพเมนูร้านญาณิศา หมายเลข 11"></a></figure>
+</div>
+<p class="note">ราคาและเมนูบางรายการอาจเปลี่ยนแปลงตามวัตถุดิบและเมนูประจำวัน กรุณาสอบถามร้านก่อนสั่งซื้อ</p>
+<section class="order" id="order"><h2>พร้อมสั่งหรือสอบถามเมนูวันนี้?</h2><p>ติดต่อร้านโดยตรง หรือสั่งอาหารผ่าน LINE MAN ได้สะดวก</p><div class="actions"><a class="btn primary" href="https://lin.ee/N7ta4Wv4" target="_blank" rel="noopener">สั่งซื้อ / สอบถามทาง LINE</a><a class="btn secondary" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener">สั่งผ่าน LINE MAN</a></div></section>
+</section>
 <div class="section-head" id="social"><h2>ติดตามข่าวสารของเรา</h2><span>ติดตามเรา</span></div>
 <nav class="link-list" aria-label="ช่องทางโซเชียลมีเดีย">
 <a class="link" href="https://www.facebook.com/share/14yi2gA4YES/" target="_blank" rel="noopener"><span class="icon fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14A22.7 22.7 0 0 0 14.3 3c-2.5 0-4.2 1.52-4.2 4.3v2.3H7.3v3.2h2.8V21z"/></svg></span><span class="details"><span class="name">Facebook</span><span class="sub">@yanisafoodandfruit · ข่าวสารและเมนูประจำวัน</span></span><span class="arrow">›</span></a>
@@ -149,5 +219,75 @@ body{background:linear-gradient(180deg,#eef0fb 0,#f7f8fc 380px,#f3f4fa 100%);col
 </section>
 <footer><strong>YANISA FOOD &amp; FRUIT</strong><br>คัดสรรความสดใหม่ ใส่ใจในทุกจาน</footer>
 </main>
+<script>
+(() => {
+  const SUPABASE_URL = "https://oioulxjjeqdxsofhudnl.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_1AzsQmykT4XcxytaIg-vAQ_GtgBBvs-";
+  const SHOP_ID = "a59a59bc-5773-4562-bd07-c00bb643a06d";
+  const FALLBACK = [
+    {id:"legacy-01", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-01.webp", unit:""},
+    {id:"legacy-02", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-02.webp", unit:""},
+    {id:"legacy-03", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-03.webp", unit:""},
+    {id:"legacy-04", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-04.webp", unit:""},
+    {id:"legacy-05", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-05.webp", unit:""},
+    {id:"legacy-06", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-06.webp", unit:""},
+    {id:"legacy-07", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-07.webp", unit:""},
+    {id:"legacy-08", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-08.webp", unit:""},
+    {id:"legacy-09", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-09.webp", unit:""},
+    {id:"legacy-10", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-10.webp", unit:""},
+    {id:"legacy-11", name:"เมนูภาพจากทางร้าน", price:null, img:"../brand/menu/yanisa-11.webp", unit:""}
+  ];
+  const gallery = document.querySelector(".gallery");
+  const section = document.querySelector(".menu-section-head");
+  const note = document.querySelector(".note");
+  const header = document.querySelector(".menu-intro");
+  if (!gallery || !section) return;
+
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function render(items, cats, shop, synced) {
+    const grouped = cats.map(c => ({...c, items: items.filter(p => p.cat === c.id)}))
+      .filter(c => c.items.length);
+    const categoryHtml = grouped.map(c => `
+      <section class="live-group">
+        <div class="section"><h2>${esc(c.name)}</h2><span>${c.items.length} รายการ</span></div>
+        <div class="live-grid">${c.items.map(p => `
+          <article class="live-card ${p.out ? "is-out" : ""}">
+            ${p.img ? `<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'">` : ""}
+            <div class="live-info">
+              <h3>${esc(p.name)}</h3>
+              <div class="live-bottom"><strong>${Number(p.online || p.price || 0).toLocaleString("th-TH",{maximumFractionDigits:2})} บาท</strong><span>${p.out ? "หมดชั่วคราว" : esc(p.unit || "")}</span></div>
+              ${Array.isArray(p.options) && p.options.length ? `<p class="live-options">${p.options.map(o => esc(o.name)+": "+(o.choices||[]).filter(x=>!x.out).map(x=>esc(x.name)+(Number(x.price)>0?" (+"+Number(x.price).toLocaleString("th-TH")+" บาท)":"")).join(" / ")).join(" · ")}</p>` : ""}
+            </div>
+          </article>`).join("")}</div>
+      </section>`).join("");
+    gallery.innerHTML = categoryHtml || '<p class="empty-menu">ขณะนี้ยังไม่มีรายการที่เปิดขาย กรุณาสอบถามทาง LINE</p>';
+    gallery.classList.add("live-layout");
+    section.innerHTML = '<h2>เมนูจาก POS</h2><span>อัปเดตอัตโนมัติจากรายการที่เปิดขาย</span>';
+    const shopLine = shop ? '<div class="live-shop">'+esc(shop.name)+(shop.branch ? " · "+esc(shop.branch) : "")+'</div>' : "";
+    header.insertAdjacentHTML("beforeend", shopLine);
+    if (note) note.textContent = "เมนู ราคา และสถานะหมดชั่วคราวอ้างอิงจาก POS โดยตรง หากต้องการยืนยันรายการก่อนสั่งซื้อ กรุณาติดต่อทางร้าน";
+    const stamp = synced ? new Date(synced).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}) : "กำลังอัปเดต";
+    const old = document.querySelector(".sync-stamp"); if(old) old.remove();
+    note.insertAdjacentHTML("afterend", '<p class="sync-stamp">อัปเดตจาก POS ล่าสุด: '+esc(stamp)+'</p>');
+  }
+
+  async function load() {
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const {data, error} = await client.rpc("public_menu", {p_shop: SHOP_ID});
+      if (error) throw error;
+      if (!data || !data.shop) throw new Error("ไม่พบข้อมูลเมนูสาธารณะ");
+      render(data.items || [], data.cats || [], data.shop, data.shop.synced);
+    } catch (err) {
+      console.error("YANISA menu sync:", err);
+      section.innerHTML = '<h2>รายการเมนู</h2><span>กำลังใช้เมนูสำรอง</span>';
+      gallery.classList.remove("live-layout");
+    }
+  }
+  load();
+})();
+</script>
 </body>
 </html>
