@@ -51,12 +51,21 @@ footer strong{color:var(--brand);font-weight:800}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes logoIn{0%{opacity:0;transform:scale(.82) rotate(-5deg)}70%{opacity:1;transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.link{opacity:1}}
+
+.site-nav{position:sticky;top:0;z-index:50;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 16px;padding:9px 2px;background:#f3f4faeF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:0 0 auto;text-decoration:none;color:#555b78;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700;white-space:nowrap}
+.site-nav a:first-child{background:var(--brand);color:#fff;border-color:var(--brand)}
+.site-nav a:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+section[id],header[id],div[id]{scroll-margin-top:76px}
+
 </style>
 </head>
 <body>
 <main>
+<nav class="site-nav" aria-label="เมนูนำทาง"><a href="#home">หน้าแรก</a><a href="menu.html">เมนูอาหาร</a><a href="#social">โซเชียล</a><a href="#contact">ติดต่อร้าน</a><a href="#location">แผนที่</a></nav>
 <div class="topline"><span>YANISA · ช่องทางอย่างเป็นทางการ</span><span class="status"><i class="dot"></i> เชื่อมต่อกับเรา</span></div>
-<header class="hero">
+<header class="hero" id="home">
 <div class="logo-wrap"><img src="../brand/yanisa-logo.webp" alt="ตราสัญลักษณ์ร้านญาณิศา ฟู้ดแอนด์ฟรุต"></div>
 <div class="kicker">สดใหม่ · สะอาด · อร่อย</div>
 <h1>YANISA FOOD &amp; FRUIT</h1>
@@ -64,20 +73,20 @@ footer strong{color:var(--brand);font-weight:800}
 <p class="tagline">อาหารสดใหม่ · ข้าวราดแกง · ผลไม้สด · บริการจัดเลี้ยง<br>ความอร่อยและความสดใหม่ ที่ใส่ใจในทุกวัน</p>
 <div class="hero-rule"></div>
 </header>
-<div class="section-head"><h2>เมนูอาหารของเรา</h2><span>ดูรายการอาหาร</span></div>
+<div class="section-head" id="menu"><h2>เมนูอาหารของเรา</h2><span>ดูรายการอาหาร</span></div>
 <a class="link" href="./menu.html"><span class="icon" style="background:linear-gradient(145deg,var(--brand2),var(--brand));font-size:22px" aria-hidden="true">☷</span><span class="details"><span class="name">ดูเมนูอาหารทั้งหมด</span><span class="sub">ชมรายการเมนูและสอบถามอาหารประจำวัน</span></span><span class="arrow">›</span></a>
-<div class="section-head"><h2>ติดตามข่าวสารของเรา</h2><span>ติดตามเรา</span></div>
+<div class="section-head" id="social"><h2>ติดตามข่าวสารของเรา</h2><span>ติดตามเรา</span></div>
 <nav class="link-list" aria-label="ช่องทางโซเชียลมีเดีย">
 <a class="link" href="https://www.facebook.com/share/14yi2gA4YES/" target="_blank" rel="noopener"><span class="icon fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14A22.7 22.7 0 0 0 14.3 3c-2.5 0-4.2 1.52-4.2 4.3v2.3H7.3v3.2h2.8V21z"/></svg></span><span class="details"><span class="name">Facebook</span><span class="sub">@yanisafoodandfruit · ข่าวสารและเมนูประจำวัน</span></span><span class="arrow">›</span></a>
 <a class="link" href="https://www.instagram.com/yanisafoodandfruit?avpt=MWo4cGpoOThkcTB1dw==" target="_blank" rel="noopener"><span class="icon ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="details"><span class="name">Instagram</span><span class="sub">@yanisafoodandfruit · ภาพบรรยากาศและเมนูอาหาร</span></span><span class="arrow">›</span></a>
 <a class="link" href="https://www.tiktok.com/@yansiafoodandfruit?_r=1&_t=ZS-9CRcodhzmWg" target="_blank" rel="noopener"><span class="icon tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.2a5.5 5.5 0 0 1-3.4-1.1v7.1a5.7 5.7 0 1 1-5-5.65v3.05a2.7 2.7 0 1 0 2 2.6V2.5h3a5.4 5.4 0 0 0 3.4 3.1z"/></svg></span><span class="details"><span class="name">TikTok</span><span class="sub">@yansiafoodandfruit · วิดีโอจากร้าน</span></span><span class="arrow">›</span></a>
 </nav>
-<div class="section-head"><h2>สั่งซื้อและติดต่อร้าน</h2><span>สั่งซื้อและติดต่อ</span></div>
+<div class="section-head" id="contact"><h2>สั่งซื้อและติดต่อร้าน</h2><span>สั่งซื้อและติดต่อ</span></div>
 <nav class="link-list" aria-label="ช่องทางสั่งซื้อและติดต่อร้าน">
 <a class="link" href="https://lin.ee/N7ta4Wv4" target="_blank" rel="noopener"><span class="icon line" aria-hidden="true"><svg viewBox="0 0 48 32"><path fill="currentColor" d="M24 2C12.4 2 3 9.1 3 17.8c0 7.8 7.5 14.2 17.6 15.5.7.1 1.6.2 2.1-.4.4-.5.3-1.3.2-1.9l-.3-2c-.1-.6-.2-1.5.1-2.1.3-.6 1-.9 1.7-1.2C35 22.8 45 17.3 45 10.8 45 5.9 35.6 2 24 2Z"/><text x="24" y="19.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="800" fill="#4338ca">LINE</text></svg></span><span class="details"><span class="name">บัญชีทางการ LINE</span><span class="sub">สอบถามเมนู · สั่งล่วงหน้า · ติดต่อร้าน</span></span><span class="arrow">›</span></a>
 <a class="link" href="https://lin.ee/nMMyH6F?openExternalBrowser=1" target="_blank" rel="noopener"><span class="icon man" aria-hidden="true">LINE<br>MAN</span><span class="details"><span class="name">สั่งผ่าน LINE MAN</span><span class="sub">สั่งอาหารออนไลน์ · จัดส่งถึงบ้าน</span></span><span class="arrow">›</span></a>
 </nav>
-<section class="map-card">
+<section class="map-card" id="location">
 <div class="map-top">แวะเยี่ยมชมร้านของเรา</div>
 <div class="map-title">แวะมาหาเราได้ที่ร้าน</div>
 <p class="map-desc">ดูแผนที่และเส้นทางมายังร้านญาณิศา ฟู้ดแอนด์ฟรุต</p>
