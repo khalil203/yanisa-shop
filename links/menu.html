@@ -110,45 +110,45 @@ a:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 
-/* Refined, consistent navigation */
+<style>
+/* Navigation: one clear system across desktop and mobile */
 .site-nav{
- position:sticky;top:0;z-index:60;
- display:flex;align-items:center;justify-content:center;gap:4px;
- width:100%;margin:0 0 18px;padding:8px 10px;
- background:rgba(255,255,255,.94);
- border:1px solid #e4e6f0;border-radius:15px;
- box-shadow:0 5px 18px rgba(22,26,65,.055);
+ position:sticky;top:10px;z-index:60;
+ display:flex;align-items:center;justify-content:flex-start;gap:5px;
+ width:100%;margin:0 0 20px;padding:7px;
+ background:rgba(255,255,255,.96);
+ border:1px solid #e2e5f0;border-radius:16px;
+ box-shadow:0 7px 22px rgba(23,25,54,.07);
  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
  overflow-x:auto;scrollbar-width:none;
 }
 .site-nav::-webkit-scrollbar{display:none}
 .site-nav a{
  position:relative;display:flex;align-items:center;justify-content:center;
- flex:0 0 auto;min-height:42px;padding:0 17px;
- border:0;border-radius:10px;background:transparent;
- color:#626781;text-decoration:none;white-space:nowrap;
- font-size:12px;font-weight:650;letter-spacing:.05px;
- transition:background .2s,color .2s,transform .2s;
+ flex:0 0 auto;min-height:43px;padding:0 18px;
+ border:1px solid transparent;border-radius:11px;
+ background:transparent;color:#626781;text-decoration:none;
+ white-space:nowrap;font-size:12px;font-weight:600;
+ transition:background .18s ease,color .18s ease,box-shadow .18s ease;
 }
+.site-nav a:first-child:not(.active){background:transparent;color:#626781;box-shadow:none}
 .site-nav a:hover{background:#f1f2fc;color:#4338ca}
-.site-nav a:active{transform:scale(.97)}
-.site-nav a:first-child,.site-nav a.active{
- background:#eef2ff;color:#4338ca;
- box-shadow:inset 0 0 0 1px #dfe3ff;
+.site-nav a.active,.site-nav a.active:first-child{
+ background:#4338ca;color:#fff;border-color:#4338ca;
+ box-shadow:0 4px 11px rgba(67,56,202,.22);
 }
-.site-nav a:first-child:after,.site-nav a.active:after{
- content:"";position:absolute;left:15px;right:15px;bottom:4px;height:2px;
- border-radius:2px;background:#4338ca;
-}
+.site-nav a.active:after,.site-nav a:first-child:not(.active):after{content:none}
 .site-nav a:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+section[id],header[id],div[id],#menu-list,#order{scroll-margin-top:88px}
 @media(max-width:600px){
- .site-nav{justify-content:flex-start;gap:3px;padding:6px;margin-bottom:14px;border-radius:13px}
- .site-nav a{min-height:40px;padding:0 13px;font-size:11px}
- .site-nav a:first-child:after,.site-nav a.active:after{left:12px;right:12px;bottom:3px}
+ .site-nav{top:6px;justify-content:flex-start;gap:3px;margin-bottom:15px;padding:5px;border-radius:13px}
+ .site-nav a{min-height:41px;padding:0 14px;font-size:11px}
 }
-\n</head>
+@media(prefers-reduced-motion:reduce){.site-nav a{transition:none}}
+</style>
+</head>
 <body><main>
-<nav class="site-nav" aria-label="เมนูหลัก"><a href="./">หน้าแรก</a><a class="active" href="#menu-list">เมนูอาหาร</a><a href="#order">สั่งซื้อ</a><a href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">นำทางไปร้าน</a></nav>
+<nav class="site-nav" aria-label="เมนูหลัก"><a href="./">หน้าแรก</a><a class="active" aria-current="page" href="#menu-list">เมนูอาหาร</a><a href="#order">สั่งซื้อ</a><a href="https://maps.app.goo.gl/mxBYvqHLVDBaA14BA?g_st=ac" target="_blank" rel="noopener">นำทางไปร้าน</a></nav>
 <div class="top"><a class="back" href="./">← กลับหน้าหลัก</a><span class="brand">YANISA FOOD &amp; FRUIT</span></div>
 <header class="hero">
 <div class="kicker">เมนูของทางร้าน</div>
