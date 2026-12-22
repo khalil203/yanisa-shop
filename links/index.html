@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#0e1024">
 <title>YANISA FOOD &amp; FRUIT | ช่องทางของเรา</title>
 <meta name="description" content="ติดตามข่าวสาร สั่งอาหาร และค้นหาร้าน YANISA FOOD & FRUIT ญาณิศา ฟู้ดแอนด์ฟรุต">
 <meta property="og:title" content="YANISA FOOD &amp; FRUIT">
@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f5fb;--surface:#fff;--ink:#191a2e;--muted:#747991;--line:#e5e7f1;--brand:#4338ca;--brand2:#5548e8;--soft:#eef0ff;--navy:#171936;--shadow:0 12px 34px rgba(30,34,86,.065);--shadow-hover:0 18px 42px rgba(30,34,86,.12);--radius:24px}
+:root{color-scheme:light;--bg:#f3f4fa;--surface:#fff;--ink:#11152d;--muted:#69708b;--line:#e5e7f0;--brand:#4338ca;--brand2:#4f46e5;--soft:#eef0ff;--navy:#0e1024;--shadow:0 12px 34px rgba(30,34,86,.065);--shadow-hover:0 18px 42px rgba(30,34,86,.12);--radius:24px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;min-height:100vh;overflow-x:hidden;background:linear-gradient(180deg,#eff0fb 0,#f8f9fd 420px,var(--bg) 100%);color:var(--ink);font-family:"IBM Plex Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 8% 0%,#e7e9ff 0,transparent 34%),linear-gradient(180deg,#f6f7fc 0%,#f3f4fa 100%);color:var(--ink);font-family:"IBM Plex Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:radial-gradient(circle at 8% 12%,#dfe2ff 0,transparent 26%),radial-gradient(circle at 95% 42%,#e7e8fb 0,transparent 25%)}
 a{color:inherit}
 main{width:min(100% - 36px,1080px);margin:0 auto;padding:18px 0 100px}
@@ -212,6 +212,12 @@ h1{color:#1b3829}
 .mobile-actions{border-color:#dfe8dc}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+@keyframes linkoRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero,.link-card,.social-card,.section{animation:linkoRise .65s cubic-bezier(.2,.8,.2,1) both}
+a,.link-card,.social-card,button{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s}
+.link-card:hover,.social-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(30,34,86,.14)}
+@media(prefers-reduced-motion:reduce){.hero,.link-card,.social-card,.section{animation:none!important}}
 </style>
 </head>
 <body>
