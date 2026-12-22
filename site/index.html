@@ -241,13 +241,24 @@ body.yanisa-menu-open .yanisa-menu-panel{opacity:1;visibility:visible;transform:
 @media(max-width:820px){.yanisa-menu-trigger{display:inline-flex}.mainnav{display:none}.top .wrap{display:flex;align-items:center}.hero{padding-top:30px}.yanisa-menu-panel{top:10px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px))}}
 @media(prefers-reduced-motion:reduce){.hero:before,main section,.service-card,.social-card{animation:none!important}.yanisa-menu-panel,.yanisa-menu-backdrop{transition:none!important}}
 
+
+/* Brand correction: YANISA forest-green identity */
+:root{--g:#245b45;--g2:#1c563f;--gs:#eaf2eb;--wood:#c7a66a;--wood2:#f7f2e8;--ink:#14251c;--mut:#647468;--bg:#f4f7f2;--card:#fff;--line:#e0e9df;--sh:0 8px 28px rgba(27,65,45,.08)}
+body{background:radial-gradient(ellipse at 8% 0%,#e2eee0 0,transparent 34%),linear-gradient(180deg,#f8faf6 0%,#f1f5ef 100%);color:var(--ink)}
+.mainnav{background:rgba(23,59,45,.97)}
+.btn:hover{box-shadow:0 12px 26px rgba(36,91,69,.2)}
+.yanisa-menu-contact{background:linear-gradient(135deg,#2d7657,#173b2d);box-shadow:0 12px 25px #245b4535}
+.yanisa-links-button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;margin-left:8px;border:1px solid #d9e6da;border-radius:12px;background:#edf4ec;color:#245b45;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.yanisa-links-button:hover{transform:translateY(-2px);background:#e2eee0;box-shadow:0 7px 18px #245b4520}
+@media(max-width:520px){.yanisa-links-button{font-size:0;width:39px;padding:0;justify-content:center}.yanisa-links-button:before{content:"↗";font-size:18px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="brand/yanisa-logo-192.png" alt="" width="42" height="42"><div><b data-t="brand">ญาณิศา ฟู้ดแอนด์ฟรุต</b><small>YANISA FOOD &amp; FRUIT</small></div></a>
   <div class="sp"></div>
-  <button class="lang" id="lang" aria-label="Language">EN</button><button type="button" class="yanisa-menu-trigger" id="yanisaMenuOpen" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+  <button class="lang" id="lang" aria-label="Language">EN</button><a class="yanisa-links-button" href="/links/" aria-label="ช่องทางทั้งหมด">ช่องทางทั้งหมด ↗</a><button type="button" class="yanisa-menu-trigger" id="yanisaMenuOpen" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
   <button class="cartbtn" id="cartTop" aria-label="cart">🧺 <i id="cnt">0</i></button>
 </header>
 <nav class="mainnav" aria-label="Yanisa homepage navigation"><div class="wrap">
