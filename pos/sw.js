@@ -1,5 +1,5 @@
 // Yanisa Shop PWA cache: fast local assets, fresh HTML, and offline fallback.
-const CACHE = 'shop-pos-4.4.1';
+const CACHE = 'shop-pos-4.4.2';
 const SHELL = [
   './',
   'index.html',
@@ -41,16 +41,20 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const cached = await caches.match(request) || await caches.match('./') || await caches.match('index.html');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3500);
       try {
-        const response = await fetch(request, { cache: 'no-store' });
+        const response = await fetch(request, { signal: controller.signal, cache: 'no-store' });
         if (response && response.ok) {
           const copy = response.clone();
           event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
         }
         return response;
       } catch (_) {
-        const cached = await caches.match(request) || await caches.match('./') || await caches.match('index.html');
         return cached || Response.error();
+      } finally {
+        clearTimeout(timeout);
       }
     })());
     return;
