@@ -24,10 +24,76 @@
 <div id="root"></div>
 <div id="print"></div>
 <div id="toast"></div>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script defer src="config.js?v=5.9.21"></script>
-<script defer src="app.js?v=5.9.21"></script>
-<script defer src="modules.js?v=5.9.21"></script>
+<script>
+(() => {
+  const boot = document.getElementById('boot');
+  const showError = (message) => {
+    const msg = boot && boot.querySelector('.bt-msg');
+    if (msg) msg.textContent = message;
+    if (boot) {
+      boot.style.display = 'grid';
+      const bar = boot.querySelector('.bt-bar');
+      if (bar) bar.style.display = 'none';
+      let retry = boot.querySelector('[data-start-retry]');
+      if (!retry) {
+        retry = document.createElement('button');
+        retry.dataset.startRetry = '1';
+        retry.textContent = 'โหลดระบบอีกครั้ง / Retry';
+        retry.style.cssText = 'margin-top:18px;padding:12px 22px;border:0;border-radius:12px;background:#62a7ff;color:#071b3b;font-weight:700;font-size:16px';
+        retry.onclick = () => location.reload();
+        boot.querySelector('.bt')?.appendChild(retry);
+      }
+    }
+  };
+  const load = (urls, timeout = 7000) => new Promise((resolve, reject) => {
+    let index = 0;
+    const next = () => {
+      if (index >= urls.length) return reject(new Error('All CDN sources failed'));
+      const script = document.createElement('script');
+      let settled = false;
+      const timer = setTimeout(() => finish(false), timeout);
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (ok) resolve();
+        else { script.remove(); index++; next(); }
+      };
+      script.src = urls[index];
+      script.async = true;
+      script.onload = () => finish(true);
+      script.onerror = () => finish(false);
+      document.head.appendChild(script);
+    };
+    next();
+  });
+  const local = src => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Failed to load ' + src));
+    document.body.appendChild(script);
+  });
+  (async () => {
+    try {
+      await load([
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+        'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+      ]);
+      await load([
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
+        'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'
+      ]);
+      await local('config.js?v=5.9.22');
+      await local('app.js?v=5.9.22');
+      await local('modules.js?v=5.9.22');
+    } catch (error) {
+      console.error('POS startup failed:', error);
+      showError('เชื่อมต่อระบบเริ่มต้นไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดโหลดอีกครั้ง');
+    }
+  })();
+})();
+</script>
 </body>
 </html>
