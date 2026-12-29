@@ -1,11 +1,83 @@
-// Yanisa Shop service worker: network first (revalidated, never a stale HTTP-cache copy), offline falls back to the cached shell.
-const CACHE = 'shop-pos-4.3.3';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'display.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'modules.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(x => new Request(x, { cache: 'reload' }))))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return; // never cache database calls
-  e.respondWith(fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
-    .catch(() => caches.match(e.request)));
+// Yanisa Shop PWA cache: fast local assets, fresh HTML, and offline fallback.
+const CACHE = 'shop-pos-4.3.4';
+const SHELL = [
+  './',
+  'index.html',
+  'style.css',
+  'app.js?v=5.9.19',
+  'modules.js?v=5.9.19',
+  'config.js?v=5.9.19',
+  'display.html',
+  'manifest.json',
+  'icon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'logo-round.png',
+  'apple-touch-icon.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(SHELL.map(path => new Request(path, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('shop-pos-') && key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+
+  // Never intercept writes or third-party/database requests.
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3500);
+      try {
+        const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
+        }
+        return response;
+      } catch (_) {
+        return (await caches.match(request)) || (await caches.match('./')) || Response.error();
+      } finally {
+        clearTimeout(timeout);
+      }
+    })());
+    return;
+  }
+
+  // Serve the app shell and static assets immediately; refresh the cache in the background.
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    const refresh = fetch(request, { cache: 'no-cache' })
+      .then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          return caches.open(CACHE).then(cache => cache.put(request, copy)).then(() => response);
+        }
+        return response;
+      });
+    if (cached) {
+      event.waitUntil(refresh.catch(() => {}));
+      return cached;
+    }
+    try {
+      return await refresh;
+    } catch (_) {
+      return Response.error();
+    }
+  })());
 });
