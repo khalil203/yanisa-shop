@@ -45,10 +45,6 @@ self.addEventListener('fetch', event => {
       const timeout = setTimeout(() => controller.abort(), 3500);
       try {
         const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
-        if (response && response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
-        }
         return response;
       } catch (_) {
         return (await caches.match(request)) || (await caches.match('./')) || Response.error();
@@ -61,7 +57,6 @@ self.addEventListener('fetch', event => {
 
   // Serve the app shell and static assets immediately; refresh the cache in the background.
   event.respondWith((async () => {
-    const cached = await caches.match(request);
     const refresh = fetch(request, { cache: 'no-cache' })
       .then(response => {
         if (response && response.ok) {
@@ -70,10 +65,9 @@ self.addEventListener('fetch', event => {
         }
         return response;
       });
-    if (cached) {
-      event.waitUntil(refresh.catch(() => {}));
-      return cached;
-    }
+    event.waitUntil(refresh.catch(() => {}));
+    const cached = await caches.match(request);
+    if (cached) return cached;
     try {
       return await refresh;
     } catch (_) {
