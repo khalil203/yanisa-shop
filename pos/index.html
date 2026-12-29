@@ -45,6 +45,18 @@
       }
     }
   };
+  let startupStage = 'loading libraries';
+  const startupError = (message) => showError('เริ่มระบบไม่สำเร็จ (' + startupStage + '): ' + message);
+  window.addEventListener('error', event => {
+    startupError(event.message || 'JavaScript error');
+  });
+  window.addEventListener('unhandledrejection', event => {
+    const reason = event.reason;
+    startupError(reason && reason.message ? reason.message : 'Startup promise failed');
+  });
+  const startupWatchdog = setTimeout(() => {
+    startupError('ใช้เวลานานเกินไป กรุณากดโหลดระบบอีกครั้ง');
+  }, 15000);
   const load = (urls, timeout = 7000) => new Promise((resolve, reject) => {
     let index = 0;
     const next = () => {
