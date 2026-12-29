@@ -1,10 +1,10 @@
 // Yanisa Shop PWA cache: fast local assets, fresh HTML, and offline fallback.
-const CACHE = 'shop-pos-4.3.6';
+const CACHE = 'shop-pos-4.3.7';
 const SHELL = [
   './',
   'index.html',
   'style.css',
-  'app.js?v=5.9.20',
+  'app.js?v=5.9.21',
   'modules.js?v=5.9.20',
   'config.js?v=5.9.20',
   'display.html',
