@@ -1,5 +1,5 @@
 // Yanisa Shop PWA cache: fast local assets, fresh HTML, and offline fallback.
-const CACHE = 'shop-pos-4.3.8';
+const CACHE = 'shop-pos-4.3.9';
 const SHELL = [
   './',
   'index.html',
@@ -41,32 +41,37 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3500);
-      try {
-        const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
-        return response;
-      } catch (_) {
-        return (await caches.match(request)) || (await caches.match('./')) || Response.error();
-      } finally {
-        clearTimeout(timeout);
-      }
-    })());
-    return;
-  }
-
-  // Serve the app shell and static assets immediately; refresh the cache in the background.
-  event.respondWith((async () => {
-    const refresh = fetch(request, { cache: 'no-cache' })
-      .then(response => {
+      const cached = await caches.match(request) || await caches.match('./') || await caches.match('index.html');
+      const refresh = fetch(request, { cache: 'no-cache' }).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
           return caches.open(CACHE).then(cache => cache.put(request, copy)).then(() => response);
         }
         return response;
       });
-    event.waitUntil(refresh.catch(() => {}));
+      // Refresh HTML without holding up the cached app launch.
+      event.waitUntil(refresh.catch(() => {}));
+      if (cached) return cached;
+      try {
+        return await refresh;
+      } catch (_) {
+        return Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Serve static assets immediately; refresh their cache in the background.
+  event.respondWith((async () => {
     const cached = await caches.match(request);
+    const refresh = fetch(request, { cache: 'no-cache' }).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        return caches.open(CACHE).then(cache => cache.put(request, copy)).then(() => response);
+      }
+      return response;
+    });
+    event.waitUntil(refresh.catch(() => {}));
     if (cached) return cached;
     try {
       return await refresh;
