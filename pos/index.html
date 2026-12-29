@@ -45,7 +45,7 @@
       }
     }
   };
-  let startupStage = 'loading libraries';
+  let startupStage = 'loading Supabase library';
   const startupError = (message) => showError('เริ่มระบบไม่สำเร็จ (' + startupStage + '): ' + message);
   window.addEventListener('error', event => {
     startupError(event.message || 'JavaScript error');
@@ -56,8 +56,8 @@
   });
   const startupWatchdog = setTimeout(() => {
     startupError('ใช้เวลานานเกินไป กรุณากดโหลดระบบอีกครั้ง');
-  }, 15000);
-  const load = (urls, timeout = 7000) => new Promise((resolve, reject) => {
+  }, 55000);
+  const load = (urls, timeout = 12000) => new Promise((resolve, reject) => {
     let index = 0;
     const next = () => {
       if (index >= urls.length) return reject(new Error('All CDN sources failed'));
@@ -89,16 +89,21 @@
   });
   (async () => {
     try {
+      startupStage = 'loading Supabase library';
       await load([
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
         'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'
       ]);
+      startupStage = 'loading QR library';
       await load([
         'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
         'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'
       ]);
+      startupStage = 'loading POS configuration';
       await local('config.js?v=5.9.22');
+      startupStage = 'loading POS application';
       await local('app.js?v=5.9.22');
+      startupStage = 'loading POS modules';
       await local('modules.js?v=5.9.22');
     } catch (error) {
       console.error('POS startup failed:', error);
