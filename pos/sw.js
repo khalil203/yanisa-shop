@@ -41,21 +41,16 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      const cached = await caches.match(request) || await caches.match('./') || await caches.match('index.html');
-      const refresh = fetch(request, { cache: 'no-cache' }).then(response => {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
         if (response && response.ok) {
           const copy = response.clone();
-          return caches.open(CACHE).then(cache => cache.put(request, copy)).then(() => response);
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
         }
         return response;
-      });
-      // Refresh HTML without holding up the cached app launch.
-      event.waitUntil(refresh.catch(() => {}));
-      if (cached) return cached;
-      try {
-        return await refresh;
       } catch (_) {
-        return Response.error();
+        const cached = await caches.match(request) || await caches.match('./') || await caches.match('index.html');
+        return cached || Response.error();
       }
     })());
     return;
